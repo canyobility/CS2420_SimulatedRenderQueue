@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="CLI/CLI.csproj" />
   <Project Path="Logic/Logic.csproj" />
+  <Project Path="Tests/Tests.csproj" />
 </Solution>
