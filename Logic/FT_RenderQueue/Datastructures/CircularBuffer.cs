@@ -14,14 +14,30 @@ public class CircularBuffer<T> : IEnumerable
         protected set => _backingArray[index] = value;
     }
 
-    public event Action<int, int>? OnWrite;
+    public event Action<BufferListing<T>>? OnWrite;
 
     public CircularBuffer(int capacity)
-    {   
+    {
         Resize(capacity);
     }
 
-    public void Write(T value) => throw new System.NotImplementedException();
+
+    /// <summary>
+    /// Writes a value to the current Head.
+    /// </summary>
+    /// <param name="value"></param>
+    /// <exception cref="System.NotImplementedException"></exception>
+    public BufferListing<T> Write(T value)
+    {
+        BufferListing<T> newData = new BufferListing<T>(value);
+        this[_index] = newData;
+
+        Count++;
+        OnWrite?.Invoke(newData);
+
+        _index = wrapToIndex(_index++);
+        return newData;
+    }
 
 
     /// <summary>
