@@ -77,7 +77,19 @@ public class CircularBuffer<T> : IEnumerable
     private bool indexExists(int index) => throw new System.NotImplementedException();
 
 
-    private int wrapToIndex(int index) => throw new NotImplementedException(); 
+    /// <summary>
+    /// Wraps the passed index to ensure it remains in the bounds of the circular buffer. Should
+    /// support negative numbers. 
+    /// </summary>
+    /// 
+    /// <remarks>
+    /// Implimentation sourced from StackOverflow.
+    /// 
+    /// https://stackoverflow.com/questions/4868049/how-to-efficiently-wrap-the-index-of-a-fixed-size-circular-buffer?
+    /// </remarks>
+    /// <param name="index">index: raw index value.</param>
+    /// <returns>int: index wrapped.</returns>
+    protected int wrapToIndex(int index) => ((index % Capacity) + Capacity) % Capacity;
 
     public IEnumerator<T> GetEnumerator()
     {
