@@ -9,7 +9,8 @@ public class CircularBuffer<T> : IEnumerable
 
     public T Head { get { return _backingArray[_index].Value; } }
     public int Count { get; private set; }
-    public virtual BufferListing<T> this[int index]
+    public int Capacity { get; private set;  }
+    public BufferListing<T> this[int index]
     {
         get => _backingArray[index];
         protected set => _backingArray[index] = value;
