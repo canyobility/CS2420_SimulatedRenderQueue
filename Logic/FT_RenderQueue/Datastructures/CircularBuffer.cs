@@ -1,5 +1,3 @@
-
-
 using System.Collections;
 
 public class CircularBuffer<T> : IEnumerable
@@ -19,16 +17,48 @@ public class CircularBuffer<T> : IEnumerable
     public event Action<int, int>? OnWrite;
 
     public CircularBuffer(int capacity)
-    {   }
+    {   
+        this.Capacity = capacity;
+        Resize(capacity);
+    }
 
     public void Write(T value) => throw new System.NotImplementedException();
-    public void Resize(int scale) => throw new System.NotImplementedException();
+
+
+    /// <summary>
+    /// Expands the size of the backing array.
+    /// 
+    /// <para>
+    /// <b>IMPORTANT: </b> The Resize operation in this version will only work if the array is empty. 
+    /// This is to preserve the index ordering. We cannot otherwise gaurantee items can be safely
+    /// relocated while preserving their logical ordering. Run Clear() before use. 
+    /// </para>
+    /// </summary>
+    /// <param name="capacity">Number of indexes the new array should hold.</param>
+    /// <exception cref="System.InvalidOperationException"></exception>
+    public void Resize(int capacity)
+    {
+        if (Count != 0)
+            throw new InvalidOperationException();
+
+       this._backingArray = new BufferListing<T>[capacity];
+    }
+
+
     public void Clear() => throw new System.NotImplementedException();
+
+
     public void GetLatest() => throw new System.NotImplementedException();
+
+
     public void GetOldest() => throw new System.NotImplementedException();
+
+
     public void ToList() => throw new System.NotImplementedException();
 
     private bool indexExists(int index) => throw new System.NotImplementedException();
+
+
     private int wrapToIndex(int index) => throw new NotImplementedException(); 
 
     public IEnumerator<T> GetEnumerator()
