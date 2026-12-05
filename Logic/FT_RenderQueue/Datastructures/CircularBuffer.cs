@@ -18,7 +18,6 @@ public class CircularBuffer<T> : IEnumerable
 
     public CircularBuffer(int capacity)
     {   
-        this.Capacity = capacity;
         Resize(capacity);
     }
 
@@ -26,22 +25,25 @@ public class CircularBuffer<T> : IEnumerable
 
 
     /// <summary>
-    /// Expands the size of the backing array.
-    /// 
+    /// Expands the size of the backing array. Higher values will save more values before 
+    /// overwriting them at the cost of more memory.
+    ///
     /// <para>
-    /// <b>IMPORTANT: </b> The Resize operation in this version will only work if the array is empty. 
-    /// This is to preserve the index ordering. We cannot otherwise gaurantee items can be safely
+    /// <b>IMPORTANT: </b> The Resize operation in this version will only work if the array is 
+    /// empty. This is to preserve the index ordering. We cannot otherwise gaurantee items can be 
+    /// safely
     /// relocated while preserving their logical ordering. Run Clear() before use. 
     /// </para>
     /// </summary>
     /// <param name="capacity">Number of indexes the new array should hold.</param>
-    /// <exception cref="System.InvalidOperationException"></exception>
+    /// <exception cref="System.InvalidOperationException">Thrown when the array is not empty</exception>
     public void Resize(int capacity)
     {
         if (Count != 0)
             throw new InvalidOperationException();
 
-       this._backingArray = new BufferListing<T>[capacity];
+        this.Capacity = capacity;
+        this._backingArray = new BufferListing<T>[capacity];
     }
 
 
