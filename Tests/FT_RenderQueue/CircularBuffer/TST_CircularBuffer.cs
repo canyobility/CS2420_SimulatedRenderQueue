@@ -38,24 +38,24 @@ namespace Tests.FT_RenderQueue.CircularBuffer
 
 
         [Fact]
-        public static void TryWrap()
+        public static void IndexWrapping()
         {
             Test_CircularBuffer test = new Test_CircularBuffer();
-            // Assumes a capacity of 5. 
+            test.Capacity.ShouldBe(5);
+ 
+            int[] expectedValuesPositive = new int[] {0, 1, 2, 3, 4, 0, 1, 2, 3};
+            int[] expectedValuesNegative = new int[] {0, 4, 3, 2, 1, 0, 4, 3, 2};
 
-            int[] expectedValuesPositive = new int[] {1, 2, 3, 4, 0, 1, 2, 3, 4, 0};
-            int[] expectedValuesNegative = new int[] {4, 3, 2, 1, 0, 4, 3, 2, 1, 0};
-
-            void TestArray(int[] arr)
+            void TestArray(int[] arr, int incrimentor = 1)
             {
-                for (int i = 0; i < arr.Length; i++)
-                    test.testWrapToIndex(i).ShouldBe(arr[i]);
+                for (int i = 0; Math.Abs(i) < arr.Length; i+= incrimentor)
+                    test.testWrapToIndex(i).ShouldBe(arr[Math.Abs(i)], "Tested Index: " + i);
             }
 
-
             TestArray(expectedValuesPositive);
-            TestArray(expectedValuesNegative);
+            TestArray(expectedValuesNegative, -1);
         }
+
 
         [Fact]
         public static void BufferWriteInPlace()
