@@ -146,7 +146,17 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
 
 
-    public void Clear() => throw new System.NotImplementedException();
+    /// <summary>
+    /// Resets the buffer to the default state. 
+    /// </summary>
+    public void Clear()
+    {
+        this.Count = 0;
+        this._index = 0;
+
+        for (int i = 0; i < _backingArray.Length; i++)
+            _backingArray[i] = null;
+    }
 
     #endregion
 
