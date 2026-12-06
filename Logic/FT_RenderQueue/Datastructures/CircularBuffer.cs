@@ -83,8 +83,18 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
 
 
+    /// <summary>
+    /// Converts the buffer to a list, 
+    /// 
+    /// <para>
+    /// <b>HEAVY: Runs in O(n) time!</b>
+    /// </para>
+    /// </summary>
+    /// <param name="raw"></param>
+    /// <returns></returns>
     public List<BufferListing<T>> ToList(bool raw = false)
     {
+        // Returns the backing array as-is, without any corrections to the overall buffer-wrapping.
         List<BufferListing<T>> outputRaw()
         {
             List<BufferListing<T>> output = new List<BufferListing<T>>();
@@ -97,7 +107,25 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
             return output;
         }
 
-        return outputRaw();
+
+        // Returns the backing array in the order of oldest -> newest.
+        List<BufferListing<T>> output()
+        {
+            List<BufferListing<T>> output = new List<BufferListing<T>>();
+
+            for (int i = 0; i > (-1) * Count; i--)
+            {
+                output.Add(this[i]);
+            }
+
+            return output;
+        }
+
+        return raw switch
+        {
+            true => outputRaw(),
+            _ => output(),
+        };
     }
     #endregion
 

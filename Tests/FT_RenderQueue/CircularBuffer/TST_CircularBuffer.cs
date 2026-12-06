@@ -95,7 +95,7 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         public static void BufferToList()
         {
             CircularBuffer<int> buffer = new CircularBuffer<int>(5);
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i <= 7; i++)
                 buffer.Write(i * 10);
 
             // Resulting buffer: [ 60, 70, 30, 40, 50 ] 
@@ -104,28 +104,30 @@ namespace Tests.FT_RenderQueue.CircularBuffer
 
             List<BufferListing<int>> listingsA = new List<BufferListing<int>>
             {
-                new BufferListing<int>(30),
-                new BufferListing<int>(40),
-                new BufferListing<int>(50),
-                new BufferListing<int>(60),
                 new BufferListing<int>(70),
+                new BufferListing<int>(60),
+                new BufferListing<int>(50),
+                new BufferListing<int>(40),
+                new BufferListing<int>(30),
             };
 
             List<BufferListing<int>> listingsB = new List<BufferListing<int>>
             {
+                new BufferListing<int>(50),
                 new BufferListing<int>(60),
                 new BufferListing<int>(70),
                 new BufferListing<int>(30),
                 new BufferListing<int>(40),
-                new BufferListing<int>(50),
             };
 
             List<BufferListing<int>> BufferA = buffer.ToList();
             List<BufferListing<int>> BufferB = buffer.ToList(raw: true);
 
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < 5; i++)
                 BufferA[i].Value.ShouldBe(listingsA[i].Value);
 
+            for (int i = 0; i < 5; i++)
+                BufferB[i].Value.ShouldBe(listingsB[i].Value);
         }
     }
 }
