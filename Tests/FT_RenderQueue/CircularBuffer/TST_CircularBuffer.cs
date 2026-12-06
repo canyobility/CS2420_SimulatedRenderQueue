@@ -145,5 +145,22 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             oldest.Value.ShouldBe(10);
             latest.Value.ShouldBe(50);
         }
+
+
+        [Fact]
+        public static void ClearBuffer()
+        {
+            CircularBuffer<int> buffer = new CircularBuffer<int>(6);
+            for (int i = 0; i <= 15; i++)
+                buffer.Write(i * 10);
+
+            buffer.Clear();
+
+            buffer.Count.ShouldBe(0);
+            foreach (var listing in buffer)
+            {
+                listing.ShouldBeNull();
+            }
+        }
     }
 }

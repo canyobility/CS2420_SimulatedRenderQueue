@@ -13,7 +13,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
 
 
-    public T Head { get { return this[0].Value; } }
+    public T? Head { get { return this[0].Value; } }
     public int Count { get; private set; }
     public int Capacity { get; private set;  }
 
@@ -48,13 +48,18 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
     
 
-    public void Clear() => throw new System.NotImplementedException();
+    /// <summary>
+    /// Fetches the most recent BufferListing being tracked in the backing array.
+    /// </summary>
+    /// <returns></returns>
+    public BufferListing<T> GetLatest() => this[0];
 
 
-    public void GetLatest() => throw new System.NotImplementedException();
-
-
-    public void GetOldest() => throw new System.NotImplementedException();
+    /// <summary>
+    /// Fetches the oldest BufferListing being tracked in the backing array.
+    /// </summary>
+    /// <returns></returns>
+    public BufferListing<T> GetOldest() => this[1];
 
     #endregion
 
@@ -139,6 +144,10 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 
         return stringOut;
     }
+
+
+    public void Clear() => throw new System.NotImplementedException();
+
     #endregion
 
 
