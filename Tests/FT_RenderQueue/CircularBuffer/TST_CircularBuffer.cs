@@ -161,6 +161,7 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             {
                 listing.ShouldBeNull();
             }
+
         }
     }
 }

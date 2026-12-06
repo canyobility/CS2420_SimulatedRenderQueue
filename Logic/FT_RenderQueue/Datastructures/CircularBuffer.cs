@@ -1,14 +1,73 @@
+/*
+A circular buffer, or ring buffer, is a fixed-size collection that stores a limited number of 
+entries. Once the buffer reaches capacity, adding another entry replaces the oldest entry rather 
+than expanding the collection. The buffer treats its underlying array as circular, allowing it to 
+reuse previously occupied positions.
+
+Circular buffers have a read and write time complexity equal to that of O(1), as they work without
+the need to shift old data. They do not act as a replacement for list structures, I find they work
+best as a means to quickly track data overtime. This structure was built with data-tracking in 
+mind.
+ */
 using System.Collections;
 
+/// <summary>
+/// Implimentation of a circular buffer data structure for storing previous frames. 
+/// 
+/// <para>
+/// <b>UNCONVENTIONAL LOGIC NOTE: </b>
+/// You can index negative values to access previous saved values in the order from newest-oldest.
+/// This is an anti-pattern for standard collections, and violates the official .NET Framework 
+/// conventions. Refer to <see cref="this[int]"/> index for more info.
+/// </para>
+/// </summary>
+/// <typeparam name="T"></typeparam>
 public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 {
     #region Properties & Constructor
     private BufferListing<T>?[] _backingArray;
     private int _index;
 
+    /// <summary>
+    /// You can index negative values to access previous saved values in the order from newest-
+    /// oldest.This decision was to make the process for accessing previous stored values easy, and 
+    /// in an intuitive mannor for the use case of historical tracking, where that each value is 
+    /// mapped to a snapshot taken at a point in time.
+    /// 
+    /// <b>IE: </b>
+    /// <code>
+    /// cbuffer = new CircularBuffer();
+    /// cbuffer.Write(1)
+    /// cbuffer.Write(2)
+    /// cbuffer.Write(3)
+    /// 
+    /// Console.WriteLine(Cbuffer[0]); // Returns 3
+    /// Console.WriteLine(Cbuffer[-1]); // Returns 2
+    /// Console.WriteLine(Cbuffer[-2]); // Returns 1
+    /// </code>
+    /// 
+    /// On the flip side, you cannot read into the future. 
+    /// <code>
+    /// cbuffer = new CircularBuffer();
+    /// cbuffer.Write(1)
+    /// cbuffer.Write(2)
+    /// cbuffer.Write(3)
+    /// 
+    /// Console.WriteLine(Cbuffer[1]); // Throws IndexOutOfRange Exception.
+    /// </code>
+    /// </summary>
+    /// <param name="index"></param>
+    /// <returns></returns>
+    /// <exception cref="IndexOutOfRangeException"></exception>
     public BufferListing<T>? this[int index]
     {
-        get => _backingArray[getPhysicalIndex(index)] ?? null;
+        get 
+        {
+            if (index > 0)
+                throw new IndexOutOfRangeException("Cannot read into the future.");
+
+            return _backingArray[getPhysicalIndex(index)] ?? null;
+        }
         protected set => _backingArray[getPhysicalIndex(index)] = value;
     }
 
@@ -61,11 +120,12 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
         BufferListing<T> newData = new BufferListing<T>(value);
         _backingArray[_index] = newData;
 
-        OnWrite?.Invoke(newData);
         Count += (Count < Capacity) ? 1 : 0;
 
         _index++;
         _index = wrapToIndex(_index);
+
+        OnWrite?.Invoke(newData);
         return newData;
     }
     
@@ -81,7 +141,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     /// Fetches the oldest BufferListing being tracked in the backing array.
     /// </summary>
     /// <returns></returns>
-    public BufferListing<T> GetOldest() => this[1];
+    public BufferListing<T> GetOldest() => _backingArray[getPhysicalIndex(_index)] ?? null;
 
     #endregion
     #region QOL
@@ -103,13 +163,16 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
         if (Count != 0)
             throw new InvalidOperationException();
 
+        if (Capacity == capacity)
+            return;
+
         this.Capacity = capacity;
         this._backingArray = new BufferListing<T>[capacity];
     }
 
 
     /// <summary>
-    /// Converts the buffer to a built-in list datastructure from oldest->newest. Optionally can 
+    /// Converts the buffer to a built-in list datastructure from newest->oldest. Optionally can 
     /// convert the buffer directly, without any index wrapping. 
     /// <para>
     /// <b>HEAVY: Runs in O(n) time!</b>
@@ -179,6 +242,9 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
     #endregion
     #region Utilities
+    // TODO: Method is not implimented, and may be removed/depricated. Compare actual usage before
+    //       comming to a conclusion. 
+
     /// <summary>
     /// Checks if the passed index on the buffer is null. 
     /// 
@@ -187,7 +253,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     /// <param name="index"></param>
     /// <param name="physical"></param>
     /// <returns></returns>
-    private bool indexExists(int index, bool physical)
+    public bool indexExists(int index, bool physical)
     {
         if (Count == Capacity)
             return true;
@@ -220,6 +286,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     /// <returns>int: physical index. </returns>
     protected int getPhysicalIndex(int index) => wrapToIndex((_index - 1) + index);
 
+
     public IEnumerator<BufferListing<T>> GetEnumerator()
     {
         for (int i = 0; i > (-1) * Count; i--)
@@ -237,7 +304,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 
 
 /// <summary>
-/// Helper container which stores a value. 
+/// Bucket data structure which keeps track of a value, and the time of instanciation.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 /// <param name="Value"></param>
