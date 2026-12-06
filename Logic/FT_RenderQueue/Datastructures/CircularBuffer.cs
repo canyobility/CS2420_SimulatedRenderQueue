@@ -84,39 +84,34 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 
 
     /// <summary>
-    /// Converts the buffer to a list, 
-    /// 
+    /// Converts the buffer to a built-in list datastructure from oldest->newest. Optionally can 
+    /// convert the buffer directly, without any index wrapping. 
     /// <para>
     /// <b>HEAVY: Runs in O(n) time!</b>
     /// </para>
     /// </summary>
-    /// <param name="raw"></param>
+    /// <param name="raw">Should the buffer be converted directly,</param>
     /// <returns></returns>
     public List<BufferListing<T>> ToList(bool raw = false)
     {
+        // TODO: Code duplication. Consolidate these two duplicate for loops. 
+
         // Returns the backing array as-is, without any corrections to the overall buffer-wrapping.
         List<BufferListing<T>> outputRaw()
         {
             List<BufferListing<T>> output = new List<BufferListing<T>>();
-
-            foreach (BufferListing<T> listing in this)
-            {
+            foreach (BufferListing<T> listing in _backingArray)
                 output.Add(listing);
-            }
 
             return output;
         }
-
 
         // Returns the backing array in the order of oldest -> newest.
         List<BufferListing<T>> output()
         {
             List<BufferListing<T>> output = new List<BufferListing<T>>();
-
-            for (int i = 0; i > (-1) * Count; i--)
-            {
-                output.Add(this[i]);
-            }
+            foreach (BufferListing<T> listing in this)
+                output.Add(listing);
 
             return output;
         }
@@ -126,6 +121,23 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
             true => outputRaw(),
             _ => output(),
         };
+    }
+
+
+    public override string ToString()
+    {
+        string stringOut = string.Empty;
+
+        string arrayRepresentation = string.Join(", ", this.Select(listing => listing.Value?.ToString()));
+        arrayRepresentation = $"[{arrayRepresentation}]";
+
+        stringOut += $"CircularBuffer<{typeof(T)}>" + " {\n";
+        stringOut += $"  Oldest -> {arrayRepresentation} <- Newest" + ",\n";
+        stringOut += $"  Capacity: {Capacity} | Count: {Count} | IsFull: {Capacity == Count}" + ",\n";
+
+        stringOut += "}";
+
+        return stringOut;
     }
     #endregion
 
@@ -174,9 +186,9 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 
     public IEnumerator<BufferListing<T>> GetEnumerator()
     {
-        foreach (var item in _backingArray)
+        for (int i = 0; i > (-1) * Count; i--)
         {
-            yield return item;
+            yield return this[i];
         }
     }
 
