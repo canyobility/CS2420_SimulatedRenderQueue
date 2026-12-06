@@ -129,5 +129,21 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             for (int i = 0; i < 5; i++)
                 BufferB[i].Value.ShouldBe(listingsB[i].Value);
         }
+
+
+        [Fact]
+        public static void GetLatestGetOldest()
+        {
+            CircularBuffer<int> buffer = new CircularBuffer<int>(5);
+            for (int i = 0; i <= 5; i++)
+                buffer.Write(i * 10);
+
+
+            BufferListing<int> oldest = buffer.GetOldest();
+            BufferListing<int> latest = buffer.GetLatest();
+
+            oldest.Value.ShouldBe(10);
+            latest.Value.ShouldBe(50);
+        }
     }
 }
