@@ -3,28 +3,50 @@ using System.Collections;
 public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 {
     #region Properties & Constructor
-    private BufferListing<T>[] _backingArray;
+    private BufferListing<T>?[] _backingArray;
     private int _index;
 
-    public BufferListing<T> this[int index]
+    public BufferListing<T>? this[int index]
     {
-        get => _backingArray[getPhysicalIndex(index)];
+        get => _backingArray[getPhysicalIndex(index)] ?? null;
         protected set => _backingArray[getPhysicalIndex(index)] = value;
     }
 
 
+    /// <summary>
+    /// The value of the most recent write.
+    /// </summary>
     public T? Head { get { return this[0].Value; } }
+
+
+    /// <summary>
+    /// The amount of non-null indexes the buffer has stored.
+    /// </summary>
     public int Count { get; private set; }
+
+
+    /// <summary>
+    /// The maximum capacity which the buffer can hold.
+    /// </summary>
     public int Capacity { get; private set;  }
 
 
+    /// <summary>
+    /// Fired when any new writes are made.
+    /// </summary>
     public event Action<BufferListing<T>>? OnWrite;
 
-    public CircularBuffer(int capacity)
+
+    // Constructor
+    
+    /// <summary>
+    /// Instanciates a new CircularBuffer instance with N capacity. 
+    /// </summary>
+    /// <param name="capacity">Amount of values the buffer could hold.</param>
+    public CircularBuffer(int capacity = 5)
     {
         Resize(capacity);
     }
-
     #endregion
 
     #region IO Operations
@@ -62,8 +84,6 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     public BufferListing<T> GetOldest() => this[1];
 
     #endregion
-
-
     #region QOL
     /// <summary>
     /// Expands the size of the backing array. Higher values will save more values before 
@@ -129,6 +149,19 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     }
 
 
+    /// <summary>
+    /// Resets the buffer to the default state. 
+    /// </summary>
+    public void Clear()
+    {
+        this.Count = 0;
+        this._index = 0;
+
+        for (int i = 0; i < _backingArray.Length; i++)
+            _backingArray[i] = null;
+    }
+
+
     public override string ToString()
     {
         string stringOut = string.Empty;
@@ -144,23 +177,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 
         return stringOut;
     }
-
-
-    /// <summary>
-    /// Resets the buffer to the default state. 
-    /// </summary>
-    public void Clear()
-    {
-        this.Count = 0;
-        this._index = 0;
-
-        for (int i = 0; i < _backingArray.Length; i++)
-            _backingArray[i] = null;
-    }
-
     #endregion
-
-
     #region Utilities
     /// <summary>
     /// Checks if the passed index on the buffer is null. 
@@ -215,11 +232,15 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     {
         return GetEnumerator();
     }
-
     #endregion
 }
 
 
+/// <summary>
+/// Helper container which stores a value. 
+/// </summary>
+/// <typeparam name="T"></typeparam>
+/// <param name="Value"></param>
 public record BufferListing<T>(T Value)
 {
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
