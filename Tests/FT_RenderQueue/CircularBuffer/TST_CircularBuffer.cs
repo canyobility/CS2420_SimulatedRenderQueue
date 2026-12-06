@@ -64,11 +64,30 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             int totalWrites = 0;
             buffer.OnWrite += _ => totalWrites++;
 
-            BufferListing<int> write = buffer.Write(10);
+            BufferListing<int> write0 = buffer.Write(10);
+            BufferListing<int> write1 = buffer.Write(20);
+            BufferListing<int> write2 = buffer.Write(30);
 
-            buffer.Head.ShouldBe(10);
-            buffer.Count.ShouldBe(1);
-            totalWrites.ShouldBe(1);
+            buffer.Head.ShouldBe(30);
+            buffer.Count.ShouldBe(3);
+            totalWrites.ShouldBe(3);
+        }
+
+
+
+        [Fact]
+        public static void IndexerAccessorInterface()
+        {
+            CircularBuffer<int> buffer = new CircularBuffer<int>(5);
+            BufferListing<int> write0 = buffer.Write(10);
+            BufferListing<int> write1 = buffer.Write(20);
+            BufferListing<int> write2 = buffer.Write(30);
+
+            buffer[0].Value.ShouldBe(30); // Head, 30, newest.
+            buffer[-1].Value.ShouldBe(20); // Previous frame, 20
+            buffer[-2].Value.ShouldBe(10); // Second to last frame, oldest. 
+
+            buffer.Count.ShouldBe(3);
         }
     }
 }

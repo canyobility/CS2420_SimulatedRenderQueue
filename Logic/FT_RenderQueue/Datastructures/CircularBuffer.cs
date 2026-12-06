@@ -5,14 +5,17 @@ public class CircularBuffer<T> : IEnumerable
     private BufferListing<T>[] _backingArray;
     private int _index;
 
+    public BufferListing<T> this[int index]
+    {
+        get => _backingArray[getPhysicalIndex(index)];
+        protected set => _backingArray[getPhysicalIndex(index)] = value;
+    }
+
+
     public T Head { get { return _backingArray[_index].Value; } }
     public int Count { get; private set; }
     public int Capacity { get; private set;  }
-    public BufferListing<T> this[int index]
-    {
-        get => _backingArray[index];
-        protected set => _backingArray[index] = value;
-    }
+
 
     public event Action<BufferListing<T>>? OnWrite;
 
@@ -30,12 +33,13 @@ public class CircularBuffer<T> : IEnumerable
     public BufferListing<T> Write(T value)
     {
         BufferListing<T> newData = new BufferListing<T>(value);
-        this[_index] = newData;
+        _backingArray[_index] = newData;
 
-        Count++;
         OnWrite?.Invoke(newData);
+        Count += (Count < Capacity) ? 1 : 0;
 
-        _index = wrapToIndex(_index++);
+        _index++;
+        _index = wrapToIndex(_index);
         return newData;
     }
 
@@ -74,7 +78,23 @@ public class CircularBuffer<T> : IEnumerable
 
     public void ToList() => throw new System.NotImplementedException();
 
-    private bool indexExists(int index) => throw new System.NotImplementedException();
+
+    /// <summary>
+    /// Checks if the passed index on the buffer is null. 
+    /// 
+    /// <b>Note: index will never be null if Count == Capacity.</b>
+    /// </summary>
+    /// <param name="index"></param>
+    /// <param name="physical"></param>
+    /// <returns></returns>
+    private bool indexExists(int index, bool physical)
+    {
+        if (Count == Capacity)
+            return true;
+
+        return (physical) ? _backingArray[getPhysicalIndex(index)] is null 
+                          : _backingArray[wrapToIndex(index)] is null;
+    }
 
 
     /// <summary>
@@ -91,6 +111,14 @@ public class CircularBuffer<T> : IEnumerable
     /// <returns>int: index wrapped.</returns>
     protected int wrapToIndex(int index) => ((index % Capacity) + Capacity) % Capacity;
 
+
+    /// <summary>
+    /// The physical index accounts for the buffer count, and ensures index wrapping will not hit 
+    /// any empty index slots. 
+    /// </summary>
+    /// <param name="index">Index to wrap. </param>
+    /// <returns>int: physical index. </returns>
+    protected int getPhysicalIndex(int index) => wrapToIndex((_index - 1) + index);
     public IEnumerator<T> GetEnumerator()
     {
         throw new NotImplementedException();
