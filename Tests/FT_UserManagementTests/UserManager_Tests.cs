@@ -1,4 +1,4 @@
-public class UserManagerTests
+public class UserManager_Tests
 {
     [Fact]
     public static void TestMethod()

@@ -1,13 +1,13 @@
 public class AVL_Node
 {
-    public int _value { get; init; }
-    AVL_Node _left_child;
-    AVL_Node _right_child;
+    public int Value { get; init; }
+    public AVL_Node LeftChild { get; set; }
+    public AVL_Node RightChild { get; set; }
+    public int Height { get; set; }
 
-    public AVL_Node(int value = -100)
+    public AVL_Node(int value = 0)
     {
-        _value = value;
-        _left_child = new();
-        _right_child = new();
+        Value = value;
+        Height = 1;
     }
 }
