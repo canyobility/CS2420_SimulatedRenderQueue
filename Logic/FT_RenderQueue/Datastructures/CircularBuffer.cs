@@ -1,7 +1,8 @@
 using System.Collections;
 
-public class CircularBuffer<T> : IEnumerable
+public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
 {
+    #region Properties & Constructor
     private BufferListing<T>[] _backingArray;
     private int _index;
 
@@ -12,7 +13,7 @@ public class CircularBuffer<T> : IEnumerable
     }
 
 
-    public T Head { get { return _backingArray[_index].Value; } }
+    public T Head { get { return this[0].Value; } }
     public int Count { get; private set; }
     public int Capacity { get; private set;  }
 
@@ -24,6 +25,9 @@ public class CircularBuffer<T> : IEnumerable
         Resize(capacity);
     }
 
+    #endregion
+
+    #region IO Operations
 
     /// <summary>
     /// Writes a value to the current Head.
@@ -42,8 +46,20 @@ public class CircularBuffer<T> : IEnumerable
         _index = wrapToIndex(_index);
         return newData;
     }
+    
+
+    public void Clear() => throw new System.NotImplementedException();
 
 
+    public void GetLatest() => throw new System.NotImplementedException();
+
+
+    public void GetOldest() => throw new System.NotImplementedException();
+
+    #endregion
+
+
+    #region QOL
     /// <summary>
     /// Expands the size of the backing array. Higher values will save more values before 
     /// overwriting them at the cost of more memory.
@@ -67,18 +83,26 @@ public class CircularBuffer<T> : IEnumerable
     }
 
 
-    public void Clear() => throw new System.NotImplementedException();
+    public List<BufferListing<T>> ToList(bool raw = false)
+    {
+        List<BufferListing<T>> outputRaw()
+        {
+            List<BufferListing<T>> output = new List<BufferListing<T>>();
+
+            foreach (BufferListing<T> listing in this)
+            {
+                output.Add(listing);
+            }
+
+            return output;
+        }
+
+        return outputRaw();
+    }
+    #endregion
 
 
-    public void GetLatest() => throw new System.NotImplementedException();
-
-
-    public void GetOldest() => throw new System.NotImplementedException();
-
-
-    public void ToList() => throw new System.NotImplementedException();
-
-
+    #region Utilities
     /// <summary>
     /// Checks if the passed index on the buffer is null. 
     /// 
@@ -119,15 +143,21 @@ public class CircularBuffer<T> : IEnumerable
     /// <param name="index">Index to wrap. </param>
     /// <returns>int: physical index. </returns>
     protected int getPhysicalIndex(int index) => wrapToIndex((_index - 1) + index);
-    public IEnumerator<T> GetEnumerator()
+
+    public IEnumerator<BufferListing<T>> GetEnumerator()
     {
-        throw new NotImplementedException();
+        foreach (var item in _backingArray)
+        {
+            yield return item;
+        }
     }
 
     IEnumerator IEnumerable.GetEnumerator()
     {
         return GetEnumerator();
     }
+
+    #endregion
 }
 
 
