@@ -6,7 +6,7 @@ namespace Logic.FT_RenderQueue.Algorithms.Search
 {
     public class SelectionSort : TalliedSortAlgorithm
     {
-        public SelectionSort() : base("Selection Sort", new DateTime(2026, 9, 6))
+        public SelectionSort() : base()
         { }
 
         /// <summary>
@@ -14,7 +14,7 @@ namespace Logic.FT_RenderQueue.Algorithms.Search
         /// </summary>
         /// <param name="arrayIn">Array to sort.</param>
         /// <returns>int[], sorted array.</returns>
-        public override int[] Sort(int[] arrayIn)
+        public int[] Sort(int[] arrayIn)
         {
             for (int i = 0; i < arrayIn.Length; i++)
             {

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Logic.FT_RenderQueue.Classes
 {
-    internal class RenderProject
+    public class RenderProject
     {
         public string Name { get; internal set;  }
         public string Description { get; internal set; }

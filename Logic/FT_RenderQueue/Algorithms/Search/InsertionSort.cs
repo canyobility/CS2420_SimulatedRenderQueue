@@ -6,11 +6,11 @@ namespace Logic.FT_RenderQueue.Algorithms.Search
 {
     public class InsertionSort : TalliedSortAlgorithm
     {
-        public InsertionSort() : base("Insertion Sort", new DateTime(2026, 9, 6))
+        public InsertionSort() : base()
         { }
 
 
-        public override int[] Sort(int[] arrayIn)
+        public int[] Sort(int[] arrayIn)
         {
             for (int i = 1; i < arrayIn.Length; i++)
             {

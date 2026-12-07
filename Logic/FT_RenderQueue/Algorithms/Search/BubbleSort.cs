@@ -6,11 +6,11 @@ namespace Logic.FT_RenderQueue.Algorithms.Search
 {
     public class BubbleSort : TalliedSortAlgorithm
     {
-        public BubbleSort() : base("Bubble Sort", new DateTime(2026, 9, 6))
+        public BubbleSort() : base()
         { }
 
 
-        public override int[] Sort(int[] arrayIn)
+        public int[] Sort(int[] arrayIn)
         {
 
             bool swapped = false;

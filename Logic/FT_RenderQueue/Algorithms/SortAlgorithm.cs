@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CS_2420_WorkingWIthSorts.Algorithms
+namespace Logic.FT_RenderQueue.Algorithms
 {
     public abstract class SortAlgorithm
     {
