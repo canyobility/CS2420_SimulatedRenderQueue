@@ -41,7 +41,7 @@ public class AVL_Tree
         x.RightChild = temp;
 
         x.Height = 1 + Math.Max(getHeight(x.LeftChild), getHeight(x.RightChild));
-        y.Height = 1 + Math.Max(y.LeftChild.Height, y.RightChild.Height);
+        y.Height = 1 + Math.Max(getHeight(y.LeftChild), getHeight(y.RightChild));
 
         return y;
     }
