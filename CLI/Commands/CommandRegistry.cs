@@ -1,0 +1,55 @@
+﻿using CLI.Commands.SystemCommands;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+
+namespace CLI.Commands
+{
+    public static class CommandRegistry
+    {
+        // TODO: Replace with HashTable class once it is completed. 
+        public static Dictionary<string, Command> commands = new Dictionary<string, Command>()
+        {
+            {
+                "help", // Prefix
+                new Command("help", "displays a list of commands", Command_Help)
+            },
+
+            {
+                "getproj",
+                new Command("Get Projects", "displays a list of all avalable projects", RenderQueueCommands.GetProjects)
+            },
+
+            {
+                "mkproj",
+                new Command("Make Project", "Register a new project.", RenderQueueCommands.MakeProject)
+            },
+
+            {
+                "farm s",
+                new Command("Start Farm", "Starts the render farm", RenderQueueCommands.StartFarm)
+            },
+
+            {
+                "farm stat",
+                new Command("Farm Status", "Preview current farm status.", RenderQueueCommands.FarmStatus)
+            }
+
+        };
+
+
+        // Example Command 1. 
+        private static void Command_Help()
+        {
+            string outp = "HELP: (prefix) -> (name), (description) \n";
+            foreach (string key in commands.Keys)
+            {
+                outp += $"  * ({key}) -> {commands[key].Name}.\n" +
+                        $"       - {commands[key].Description} \n";
+            }
+
+            Console.WriteLine(outp);
+        }
+    }
+}
