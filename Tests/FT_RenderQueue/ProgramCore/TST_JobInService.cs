@@ -1,13 +1,14 @@
 ﻿using Logic.FT_RenderQueue.Classes;
 using Logic.FT_RenderQueue.Enums;
 using Logic.FT_RenderQueue.Services;
+using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Tests.FT_RenderQueue.ProgramCore
 {
-    internal class TST_JobInService
+    public class TST_JobInService
     {
         [Fact]
         public static void EnqueueJobToRenderQueue()
@@ -15,8 +16,16 @@ namespace Tests.FT_RenderQueue.ProgramCore
             ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
             JobInService JobInService = JobInService.Instance;
 
-            RenderProject proj = ProjectManagementService.CreateProject("Project 1", 55.5d);
-            JobInService.CreateRenderJob(proj, new FrameRange(0, 24), 5, out JobStatus status);
+            RenderProject proj = ProjectManagementService.RegisterProject("Project 1", "Description of project");
+            Guid? Job1 = JobInService.RegisterJob(ref proj,
+                                                  new FrameRange(0, 24),
+                                                  50,
+                                                  out JobStatus status
+                         );
+
+            status.ShouldNotBe(JobStatus.Failed, "Failed to instanciate");
+            status.ShouldBe(JobStatus.Queued);
+
         }
     }
 }

@@ -30,6 +30,5 @@ namespace Logic.FT_RenderQueue.Classes
 
         public void SetAverageRenderTime(double averageRenderTime) 
             => AverageRenderTime = averageRenderTime;
-
     }
 }
