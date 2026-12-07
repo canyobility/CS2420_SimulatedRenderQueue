@@ -2,10 +2,10 @@ using System.Xml;
 
 public class AVL_Tree
 {
-    private AVL_Node root;
+    public AVL_Node Root { get; private set; }
     public AVL_Tree(int value)
     {
-        root = new AVL_Node(value);
+        Root = new AVL_Node(value);
     }
 
     private int getHeight(AVL_Node node)
@@ -18,26 +18,73 @@ public class AVL_Tree
     {
         if (node == null) return 0;
 
-        return node.LeftChild.Height - node.RightChild.Height;
+        return getHeight(node.LeftChild) - getHeight(node.RightChild);
     }
-    public AVL_Node Insert(AVL_Node node, int value)
+    private AVL_Node rightRotate(AVL_Node y) {
+        AVL_Node x = y.LeftChild;
+        AVL_Node temp = x.RightChild;
+
+        x.RightChild = y;
+        y.LeftChild = temp;
+
+        y.Height = 1 + Math.Max(getHeight(y.LeftChild), getHeight(y.RightChild));
+        x.Height = 1 + Math.Max(getHeight(x.LeftChild), getHeight(x.RightChild));
+
+        return x;
+    }
+
+    private AVL_Node leftRotate(AVL_Node x) {
+        AVL_Node y = x.RightChild;
+        AVL_Node temp = y.LeftChild;
+
+        y.LeftChild = x;
+        x.RightChild = temp;
+
+        x.Height = 1 + Math.Max(getHeight(x.LeftChild), getHeight(x.RightChild));
+        y.Height = 1 + Math.Max(y.LeftChild.Height, y.RightChild.Height);
+
+        return y;
+    }
+    public void Insert(int value)
+    {
+        Root = InsertNode(Root, value);
+    }
+    private AVL_Node InsertNode(AVL_Node node, int value)
     {
         if (node == null)
         {
             return new AVL_Node(value);
         }
 
-        if (value > node.Value)
+        if (value < node.Value)
         {
-            node.RightChild = Insert(node.RightChild, value);
+            node.LeftChild = InsertNode(node.LeftChild, value);
         }
-        else if (value < node.Value)
+        else if (value > node.Value)
         {
-            node.LeftChild = Insert(node.LeftChild, value);
+            node.RightChild = InsertNode(node.RightChild, value);
         }
-        else
+
+        node.Height = 1 + Math.Max(getHeight(node.LeftChild), getHeight(node.RightChild));
+
+        int balance = getBalance(node);
+
+        if (balance > 1 && value < node.LeftChild.Value)
+            return rightRotate(node);
+
+        if (balance < -1 && value > node.RightChild.Value)
+            return leftRotate(node);
+
+        if (balance > 1 && value > node.LeftChild.Value) 
         {
-            return node;
+            node.LeftChild = leftRotate(node.LeftChild);
+            return rightRotate(node);
+        }
+
+        if (balance < -1 && value < node.RightChild.Value) 
+        {
+            node.RightChild = rightRotate(node.RightChild);
+            return leftRotate(node);
         }
 
         return node;
@@ -46,15 +93,24 @@ public class AVL_Tree
     {
 
     }
-    public string PrintPreOrder()
+    public string PrintPreOrder(AVL_Node node)
     {
-        if(root == null)
+        if (node == null)
         {
             return "Empty";
         }
-        
-        
-        return "";
+
+        string treeDisplay = node.Value.ToString();
+        if (node.LeftChild != null)
+        {
+            treeDisplay += ", " + PrintPreOrder(node.LeftChild);
+        }
+        if (node.RightChild != null)
+        {
+            treeDisplay += ", " + PrintPreOrder(node.RightChild);
+        }
+
+        return treeDisplay;
     }
     private void Balance()
     {

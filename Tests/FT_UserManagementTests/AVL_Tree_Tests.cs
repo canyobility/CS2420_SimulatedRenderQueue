@@ -9,9 +9,26 @@ public class AVL_Tree_Tests
     [Fact]
     public void PrintWorks()
     {
-        defaultAVL_Tree.Insert(new AVL_Node(), 65);
-        defaultAVL_Tree.Insert(new AVL_Node(), 42);
+        defaultAVL_Tree.Insert(65);
+        defaultAVL_Tree.Insert(42);
 
-        Assert.Equal("", defaultAVL_Tree.PrintPreOrder());
+        Assert.Equal("50, 42, 65", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
+    }
+
+    [Fact]
+    public void LeftLeftCase()
+    {
+    }
+    [Fact]
+    public void RightRightCase()
+    {
+    }
+    [Fact]
+    public void LeftRightCase()
+    {
+    }
+    [Fact]
+    public void RightLeftCase()
+    {
     }
 }
