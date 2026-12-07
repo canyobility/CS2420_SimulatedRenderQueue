@@ -26,8 +26,37 @@ namespace Logic.FT_RenderQueue.Datastructures
         }
 
 
-        public T Dequeue() => throw new NotImplementedException();
-        public T? Peek() => throw new NotImplementedException();
+        /// <summary>
+        /// Removes & returns the current head from the queue.
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        public T Dequeue()
+        {
+            bool success = this.TryPeek(out T head);
+
+            if (success == false)
+                throw new InvalidOperationException("Cannot dequeue empty queue. ");
+
+            backingList.RemoveAt(0);
+            return head;
+        }
+
+
+        public T Peek() => backingList[0];
+
+        public bool TryPeek(out T value)
+        {
+            if (Count == 0)
+            {
+                value = default(T);
+                return false;
+            }
+
+            value = backingList[0];
+            return true;
+
+        }
         public void Clear() => throw new NotImplementedException();
         public bool Contains() => throw new NotImplementedException();
 
