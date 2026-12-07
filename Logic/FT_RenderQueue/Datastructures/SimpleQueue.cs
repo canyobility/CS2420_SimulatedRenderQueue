@@ -8,7 +8,7 @@ namespace Logic.FT_RenderQueue.Datastructures
     public class SimpleQueue<T> : IEnumerable<T>
     {
         private List<T> backingList;
-        public int Count;
+        public int Count => backingList.Count;
         public bool IsEmpty => (Count == 0);
 
         public SimpleQueue()
@@ -16,7 +16,16 @@ namespace Logic.FT_RenderQueue.Datastructures
             backingList = new List<T>();
         }
 
-        public void Enqueue(T value) => throw new NotImplementedException();
+        /// <summary>
+        /// Pushes a new value to the back of the queue.
+        /// </summary>
+        /// <param name="value">Value to push.</param>
+        public void Enqueue(T value)
+        {
+            backingList.Add(value);
+        }
+
+
         public T Dequeue() => throw new NotImplementedException();
         public T? Peek() => throw new NotImplementedException();
         public void Clear() => throw new NotImplementedException();
