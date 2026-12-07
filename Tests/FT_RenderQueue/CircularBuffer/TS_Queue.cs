@@ -93,6 +93,22 @@ namespace Tests.FT_RenderQueue.CircularBuffer
 
 
         [Fact]
+        public static void QueueContains()
+        {
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            queue.Enqueue(5);
+            queue.Enqueue(10);
+            queue.Enqueue(15);
+
+            queue.Contains(5).ShouldBeTrue() ;
+            queue.Contains(10).ShouldBeTrue();
+            queue.Contains(20).ShouldBeFalse();
+            queue.Contains(9).ShouldBeFalse();
+            queue.Contains(15).ShouldBeTrue();
+        }
+
+
+        [Fact]
         public static void ClearEmpty()
         {
             SimpleQueue<int> queue = new SimpleQueue<int>();

@@ -76,6 +76,9 @@ namespace Logic.FT_RenderQueue.Datastructures
         }
 
 
+        /// <summary>
+        /// Removes all contents in the queue.
+        /// </summary>
         public void Clear()
         {
             if (Count == 0)
@@ -85,6 +88,8 @@ namespace Logic.FT_RenderQueue.Datastructures
             while (TryPeek(out _) is not false)
                 Dequeue();
         }
+
+
         public bool Contains() => throw new NotImplementedException();
 
         public override string ToString() => throw new NotImplementedException();
