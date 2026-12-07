@@ -1,6 +1,6 @@
 public class AVL_Node
 {
-    public int Value { get; init; }
+    public int Value { get; private set; }
     public AVL_Node LeftChild { get; set; }
     public AVL_Node RightChild { get; set; }
     public int Height { get; set; }
@@ -9,5 +9,10 @@ public class AVL_Node
     {
         Value = value;
         Height = 1;
+    }
+
+    public void UpdateValue(int newValue)
+    {
+        Value = newValue;
     }
 }

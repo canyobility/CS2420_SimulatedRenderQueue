@@ -67,6 +67,82 @@ public class AVL_Tree
 
         node.Height = 1 + Math.Max(getHeight(node.LeftChild), getHeight(node.RightChild));
 
+        node = Balance(node, value);
+
+        return node;
+    }
+    private AVL_Node minValueNode(AVL_Node node)
+    {
+        AVL_Node current = node;
+
+        while (current.LeftChild != null)
+            current = current.LeftChild;
+
+        return current;
+    }
+    public void Remove(int value)
+    {
+
+    }
+    private AVL_Node RemoveNode(AVL_Node node, int value)
+    {
+        if(node == null)
+        {
+            return new AVL_Node();
+        }
+
+        if (value < node.Value)
+            node.LeftChild = RemoveNode(node.LeftChild, value);
+        else if (value > node.Value)
+            node.RightChild = RemoveNode(node.RightChild, value);
+        else
+        {
+            if (node.LeftChild == null || node.RightChild == null)
+            {
+                AVL_Node temp = node.LeftChild != null ? node.LeftChild : node.RightChild;
+
+                if (temp == null)
+                    return null;
+
+                node = temp;
+            }
+            else
+            {
+                AVL_Node temp = minValueNode(node.RightChild);
+
+                node.UpdateValue(temp.Value);
+
+                node.RightChild = RemoveNode(node.RightChild, temp.Value);
+            }
+        }
+
+        node.Height = 1 + Math.Max(getHeight(node.LeftChild), getHeight(node.RightChild));
+
+        node = Balance(node, value);
+
+        return node;
+    }
+    public string PrintPreOrder(AVL_Node node)
+    {
+        if (node == null)
+        {
+            return "Empty";
+        }
+
+        string treeDisplay = node.Value.ToString();
+        if (node.LeftChild != null)
+        {
+            treeDisplay += ", " + PrintPreOrder(node.LeftChild);
+        }
+        if (node.RightChild != null)
+        {
+            treeDisplay += ", " + PrintPreOrder(node.RightChild);
+        }
+
+        return treeDisplay;
+    }
+    private AVL_Node Balance(AVL_Node node, int value)
+    {
         int balance = getBalance(node);
 
         if (balance > 1 && value < node.LeftChild.Value)
@@ -88,33 +164,6 @@ public class AVL_Tree
         }
 
         return node;
-    }
-    public void Remove(int value)
-    {
-        
-    }
-    public string PrintPreOrder(AVL_Node node)
-    {
-        if (node == null)
-        {
-            return "Empty";
-        }
-
-        string treeDisplay = node.Value.ToString();
-        if (node.LeftChild != null)
-        {
-            treeDisplay += ", " + PrintPreOrder(node.LeftChild);
-        }
-        if (node.RightChild != null)
-        {
-            treeDisplay += ", " + PrintPreOrder(node.RightChild);
-        }
-
-        return treeDisplay;
-    }
-    private void Balance()
-    {
-
     }
 
 

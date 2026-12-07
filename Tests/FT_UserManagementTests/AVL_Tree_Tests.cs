@@ -16,7 +16,7 @@ public class AVL_Tree_Tests
     }
 
     [Fact]
-    public void LeftLeftCase()
+    public void InsertLeftLeftCase()
     {
         defaultAVL_Tree.Insert(42);
         defaultAVL_Tree.Insert(32);
@@ -24,7 +24,7 @@ public class AVL_Tree_Tests
         Assert.Equal("42, 32, 50", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
     }
     [Fact]
-    public void RightRightCase()
+    public void InsertRightRightCase()
     {
         defaultAVL_Tree.Insert(60);
         defaultAVL_Tree.Insert(70);
@@ -32,7 +32,7 @@ public class AVL_Tree_Tests
         Assert.Equal("60, 50, 70", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
     }
     [Fact]
-    public void LeftRightCase()
+    public void InsertLeftRightCase()
     {
         defaultAVL_Tree.Insert(40);
         defaultAVL_Tree.Insert(45);
@@ -40,11 +40,50 @@ public class AVL_Tree_Tests
         Assert.Equal("45, 40, 50", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
     }
     [Fact]
-    public void RightLeftCase()
+    public void InsertRightLeftCase()
     {
         defaultAVL_Tree.Insert(70);
         defaultAVL_Tree.Insert(65);
 
         Assert.Equal("65, 50, 70", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
+    }
+
+    [Fact]
+    public void RemoveLeftChild()
+    {
+        defaultAVL_Tree.Insert(42);
+        defaultAVL_Tree.Remove(42);
+
+        Assert.Equal("50", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
+    }
+
+    [Fact]
+    public void RemoveRightChild()
+    {
+        defaultAVL_Tree.Insert(55);
+        defaultAVL_Tree.Remove(55);
+
+        Assert.Equal("50", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
+    }
+
+    [Fact]
+    public void RemoveRoot()
+    {
+        defaultAVL_Tree.Insert(42);
+        defaultAVL_Tree.Insert(55);
+        defaultAVL_Tree.Remove(50);
+
+        Assert.Equal("42, 55", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
+    }
+
+    [Fact]
+    public void RemoveWTwoChildren()
+    {
+        defaultAVL_Tree.Insert(42);
+        defaultAVL_Tree.Insert(55);
+        defaultAVL_Tree.Insert(65);
+        defaultAVL_Tree.Remove(50);
+
+        Assert.Equal("42, 55", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
     }
 }
