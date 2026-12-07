@@ -67,6 +67,10 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         public static void Dequeue()
         {
             SimpleQueue<int> queue = new SimpleQueue<int>();
+
+            for (int i = 0; i < 15; i++)
+                queue.Enqueue(i);
+
             for (int i = 0; i < 15; i++)
                 queue.Dequeue().ShouldBe(i);
         }
