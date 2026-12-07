@@ -12,12 +12,14 @@ namespace Logic.FT_RenderQueue.Services
         // Singleton enforcement.
         private static readonly Lazy<JobInService> _instance = new Lazy<JobInService>(() => new JobInService());
         public static JobInService Instance => _instance.Value;
-        public bool IsRunning { get; private set; }
+        public bool IsRunning => schedular?.IsRunning ?? false;
 
         public PriQueue<RenderJob> RenderQueue { get; private set; }
+        private NodeSchedular schedular;
         private JobInService() 
         {
             RenderQueue = new PriQueue<RenderJob>(new MinHeap<RenderJob>());
+            schedular = new NodeSchedular();
         }
 
 
@@ -41,6 +43,23 @@ namespace Logic.FT_RenderQueue.Services
             {
                 status = JobStatus.Failed;
                 return null;
+            }
+        }
+
+
+        public bool StartFarm()
+        {
+            if (IsRunning)
+                return true;
+
+            try
+            {
+                schedular.Start();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
             }
         }
     }

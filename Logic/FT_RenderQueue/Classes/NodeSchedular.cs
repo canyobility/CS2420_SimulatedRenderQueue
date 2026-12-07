@@ -1,10 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
+using System.Reflection;
 using System.Text;
+
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Logic.FT_RenderQueue.Classes
 {
-    internal class NodeSchedular
+    public class NodeSchedular
     {
+        private List<RenderWorker> workers;
+        private Queue<Guid> workersIdle { get; set; }
+        public bool IsRunning { get; private set; }
+
+        public CancellationToken CancellationToken { get; private set; }
+        private CancellationTokenSource cancellation;
+        private Task? loopTask;
+
+
+        public void Start()
+        {
+            cancellation = new CancellationTokenSource();
+            CancellationToken = cancellation.Token;
+
+            loopTask = Task.Run(RunLoopAsync);
+            IsRunning = true;
+        }
+
+        public void Stop() => throw new NotImplementedException();
+
+        private async Task RunLoopAsync()
+        {
+            while (!CancellationToken.IsCancellationRequested)
+            {
+                await Task.Delay(100, CancellationToken);
+                throw new NotImplementedException();
+            }
+        }
     }
 }

@@ -25,7 +25,24 @@ namespace Tests.FT_RenderQueue.ProgramCore
 
             status.ShouldNotBe(JobStatus.Failed, "Failed to instanciate");
             status.ShouldBe(JobStatus.Queued);
+        }
 
+
+        [Fact]
+        public static void NodeSchedularPickUpJob()
+        {
+            ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
+            JobInService JobInService = JobInService.Instance;
+
+            RenderProject proj = ProjectManagementService.RegisterProject("Project 1", "Description of project");
+            Guid? Job1 = JobInService.RegisterJob(ref proj,
+                                                  new FrameRange(0, 24),
+                                                  50,
+                                                  out JobStatus status
+                         );
+
+            JobInService.StartFarm();
+            JobInService.IsRunning.ShouldBe(true);
         }
     }
 }

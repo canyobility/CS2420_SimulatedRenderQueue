@@ -28,7 +28,6 @@ namespace Logic.FT_RenderQueue.Classes
 
             for (int i = Range.StartFrame; i < Range.EndFrame; i++)
                 frames[(i - Range.StartFrame)] = new FrameTask();
-
         }
     }
 
