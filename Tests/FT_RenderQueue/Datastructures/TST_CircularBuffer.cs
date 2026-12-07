@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Tests.FT_RenderQueue.CircularBuffer
+namespace Tests.FT_RenderQueue.Datastructures
 {
     // Test Subclass to expose protected members for testing.
     class Test_CircularBuffer : CircularBuffer<BufferListing<int>>

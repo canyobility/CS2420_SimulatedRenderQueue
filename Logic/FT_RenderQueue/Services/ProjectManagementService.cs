@@ -12,9 +12,10 @@ namespace Logic.FT_RenderQueue.Services
         public static ProjectManagementService Instance => _instance.Value;
 
         public List<RenderProject> projectList { get; private set; }
-        public int TotalProjets => projectList.Count;
         private ProjectManagementService()
-        { }
+        { 
+            projectList = new List<RenderProject>();
+        }
 
 
         public RenderProject RegisterProject(string name, string description)

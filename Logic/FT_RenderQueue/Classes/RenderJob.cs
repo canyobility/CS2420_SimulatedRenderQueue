@@ -20,9 +20,10 @@ namespace Logic.FT_RenderQueue.Classes
         {
             TimeCreated = DateTimeOffset.Now;
             JobID = Guid.NewGuid();
+            Range = frameRange;
             Name = name;
 
-            int ArraySize = (Range.GetDensity());
+            int ArraySize = (Range.GetSum());
             frames = new FrameTask[ArraySize];
 
             for (int i = Range.StartFrame; i < Range.EndFrame; i++)
@@ -34,6 +35,6 @@ namespace Logic.FT_RenderQueue.Classes
 
     public record FrameRange(int StartFrame, int EndFrame)
     {
-        public int GetDensity() => Math.Abs(StartFrame) + Math.Abs(EndFrame);
+        public int GetSum() => Math.Abs(StartFrame) + Math.Abs(EndFrame);
     }
 }
