@@ -82,7 +82,7 @@ public class AVL_Tree
     }
     public void Remove(int value)
     {
-
+        Root = RemoveNode(Root, value);
     }
     private AVL_Node RemoveNode(AVL_Node node, int value)
     {
