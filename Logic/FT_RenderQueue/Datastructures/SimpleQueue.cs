@@ -5,13 +5,13 @@ using System.Text;
 
 namespace Logic.FT_RenderQueue.Datastructures
 {
-    public class Queue<T> : IEnumerable<T>
+    public class SimpleQueue<T> : IEnumerable<T>
     {
         private List<T> backingList;
         public int Count;
         public bool IsEmpty => (Count == 0);
 
-        public Queue()
+        public SimpleQueue()
         {
             throw new NotImplementedException();
         }
