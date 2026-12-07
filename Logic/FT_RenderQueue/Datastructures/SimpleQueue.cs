@@ -76,7 +76,15 @@ namespace Logic.FT_RenderQueue.Datastructures
         }
 
 
-        public void Clear() => throw new NotImplementedException();
+        public void Clear()
+        {
+            if (Count == 0)
+                return;
+
+
+            while (TryPeek(out _) is not false)
+                Dequeue();
+        }
         public bool Contains() => throw new NotImplementedException();
 
         public override string ToString() => throw new NotImplementedException();

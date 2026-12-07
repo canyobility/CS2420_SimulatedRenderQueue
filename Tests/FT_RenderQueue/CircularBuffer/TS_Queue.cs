@@ -81,6 +81,9 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         {
             SimpleQueue<int> queue = new SimpleQueue<int>();
             for (int i = 0; i < 15; i++)
+                queue.Enqueue(i);
+
+            for (int i = 0; i < 15; i++)
                 queue.Dequeue();
 
             queue.Clear();
@@ -88,6 +91,13 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             //queue.Peek();
         }
 
+
+        [Fact]
+        public static void ClearEmpty()
+        {
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            queue.Clear();
+        }
 
         [Fact]
         public static void IenumerableInterfaceImplimentation()
