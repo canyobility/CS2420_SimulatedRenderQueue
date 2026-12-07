@@ -1,0 +1,31 @@
+﻿using Logic.FT_RenderQueue.Classes;
+using Source.Assignments.HeapsAndPriorityQueues;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Logic.FT_RenderQueue.Services
+{
+    public class ProjectManagementService
+    {
+        private static readonly Lazy<ProjectManagementService> _instance = new Lazy<ProjectManagementService>(() => new ProjectManagementService());
+        public static ProjectManagementService Instance => _instance.Value;
+
+        public List<RenderProject> projectList { get; private set; }
+        public int TotalProjets => projectList.Count;
+        private ProjectManagementService()
+        { }
+
+
+        public RenderProject RegisterProject(string name, string description)
+        {
+            RenderProject project = new RenderProject(name, description, 0);
+            project.Name = name;
+            project.Description = description;
+
+            projectList.Add(project);
+
+            return project;
+        }
+    }
+}
