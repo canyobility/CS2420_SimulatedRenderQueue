@@ -90,7 +90,24 @@ namespace Logic.FT_RenderQueue.Datastructures
         }
 
 
-        public bool Contains() => throw new NotImplementedException();
+        /// <summary>
+        /// Checks if an item is in the queue via a linear search. 
+        /// 
+        /// TODO: Replace linear search with HashSet for O(1) time.
+        /// </summary>
+        /// <param name="value">Value to check.</param>
+        /// <returns>Bool, value found?</returns>
+        public bool Contains(T value)
+        {
+            foreach (T item in backingList)
+            {
+                if (value.Equals(item))
+                    return true;
+
+            }
+            
+            return false;
+        }
 
         public override string ToString() => throw new NotImplementedException();
         
