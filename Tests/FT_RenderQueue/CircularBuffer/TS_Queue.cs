@@ -114,14 +114,5 @@ namespace Tests.FT_RenderQueue.CircularBuffer
             SimpleQueue<int> queue = new SimpleQueue<int>();
             queue.Clear();
         }
-
-        [Fact]
-        public static void IenumerableInterfaceImplimentation()
-        {
-            throw new NotImplementedException();
-        }
-
-
-
     }
 }

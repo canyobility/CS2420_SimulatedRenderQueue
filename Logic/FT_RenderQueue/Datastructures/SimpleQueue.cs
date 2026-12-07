@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Logic.FT_RenderQueue.Datastructures
 {
-    public class SimpleQueue<T> : IEnumerable<T>
+    public class SimpleQueue<T>
     {
         private List<T> backingList;
         public int Count => backingList.Count;
@@ -109,16 +109,18 @@ namespace Logic.FT_RenderQueue.Datastructures
             return false;
         }
 
-        public override string ToString() => throw new NotImplementedException();
-        
-        public IEnumerator<T> GetEnumerator()
+        public override string ToString()
         {
-            throw new NotImplementedException();
-        }
+            string stringOut = string.Empty;
+            stringOut += $"SimpleQueue<{typeof(T)}>" + "{\n";
+            stringOut += $"  Count: {Count}" + "\n";
 
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
+            if (Count >= 0)
+                stringOut += $"Head: {Peek()}" + "\n";
+
+            stringOut += "}";
+
+            return stringOut;
         }
     }
 }
