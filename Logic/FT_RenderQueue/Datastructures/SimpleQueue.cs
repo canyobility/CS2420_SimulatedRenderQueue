@@ -5,17 +5,38 @@ using System.Text;
 
 namespace Logic.FT_RenderQueue.Datastructures
 {
+    /// <summary>
+    /// Implimentation of a simple FIFO queue data structure using the built-in List<T> data 
+    /// structure provided by dotnet. 
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class SimpleQueue<T>
     {
+        #region Constructor & Variables
         private List<T> backingList;
+
+
+        /// <summary>
+        /// The number of items waiting in the queue
+        /// </summary>
         public int Count => backingList.Count;
+        
+
+        /// <summary>
+        /// Whenever the queue has no elements.
+        /// </summary>
         public bool IsEmpty => (Count == 0);
 
+        
+        /// <summary>
+        /// SimpleQueue main constructor.
+        /// </summary>
         public SimpleQueue()
         {
             backingList = new List<T>();
         }
-
+        #endregion
+        #region FIFO Operations
         /// <summary>
         /// Pushes a new value to the back of the queue.
         /// </summary>
@@ -41,8 +62,8 @@ namespace Logic.FT_RenderQueue.Datastructures
             backingList.RemoveAt(0);
             return head;
         }
-
-
+        #endregion
+        #region Peek methods
         /// <summary>
         /// Returns the current head of the queue.
         /// </summary>
@@ -74,8 +95,8 @@ namespace Logic.FT_RenderQueue.Datastructures
             value = backingList[0];
             return true;
         }
-
-
+        #endregion
+        #region Utilitiy methods.
         /// <summary>
         /// Removes all contents in the queue.
         /// </summary>
@@ -122,5 +143,6 @@ namespace Logic.FT_RenderQueue.Datastructures
 
             return stringOut;
         }
+        #endregion
     }
 }
