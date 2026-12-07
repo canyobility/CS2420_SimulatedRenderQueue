@@ -43,8 +43,26 @@ namespace Logic.FT_RenderQueue.Datastructures
         }
 
 
-        public T Peek() => backingList[0];
+        /// <summary>
+        /// Returns the current head of the queue.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">When the queue is empty.</exception>
+        /// <returns></returns>
+        public T Peek()
+        {
+            if (backingList.Count == 0)
+                throw new InvalidOperationException("Cannot peek empty queue");
 
+            return backingList[0];
+        }
+
+
+
+        /// <summary>
+        /// Safe way to get the head of the queue when the null status of hte head is uncertain.
+        /// </summary>
+        /// <param name="value">Found value at head.</param>
+        /// <returns>bool: Success.</returns>
         public bool TryPeek(out T value)
         {
             if (Count == 0)
@@ -55,8 +73,9 @@ namespace Logic.FT_RenderQueue.Datastructures
 
             value = backingList[0];
             return true;
-
         }
+
+
         public void Clear() => throw new NotImplementedException();
         public bool Contains() => throw new NotImplementedException();
 

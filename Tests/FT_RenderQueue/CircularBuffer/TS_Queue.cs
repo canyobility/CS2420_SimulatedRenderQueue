@@ -53,9 +53,13 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         public static void PeekEmpty()
         {
             SimpleQueue<int> queue = new SimpleQueue<int>();
-            int? currentElement = queue.Peek();
 
-            currentElement.ShouldBeNull();
+            Should.Throw<InvalidOperationException>(() => {
+                int currentElement = queue.Peek();
+            });
+
+            queue.TryPeek(out _).ShouldBeFalse();
+
         }
 
 
