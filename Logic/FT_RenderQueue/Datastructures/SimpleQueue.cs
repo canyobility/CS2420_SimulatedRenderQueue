@@ -13,14 +13,14 @@ namespace Logic.FT_RenderQueue.Datastructures
 
         public SimpleQueue()
         {
-            throw new NotImplementedException();
+            backingList = new List<T>();
         }
 
-        public void Enqueue() => throw new NotImplementedException();
-        public void Dequeue() => throw new NotImplementedException();
-        public void Peek() => throw new NotImplementedException();
+        public void Enqueue(T value) => throw new NotImplementedException();
+        public T Dequeue() => throw new NotImplementedException();
+        public T? Peek() => throw new NotImplementedException();
         public void Clear() => throw new NotImplementedException();
-        public void Contains() => throw new NotImplementedException();
+        public bool Contains() => throw new NotImplementedException();
 
         public override string ToString() => throw new NotImplementedException();
         
