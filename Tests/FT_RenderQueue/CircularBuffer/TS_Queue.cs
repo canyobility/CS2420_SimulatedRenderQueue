@@ -1,4 +1,5 @@
 ﻿using Logic.FT_RenderQueue.Datastructures;
+using Shouldly;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,49 +11,73 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         [Fact]
         public static void QueueInstanciation()
         {
-            Queue<int> queue = new Logic.FT_RenderQueue.Datastructures.SimpleQueue<int>();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            queue.Count.ShouldBe(0);
         }
 
 
         [Fact]
         public static void Enqueue()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            for (int i = 0; i < 15; i++)
+                queue.Enqueue(i);            
+
+            queue.Count.ShouldBe(15);
         }
 
 
         [Fact]
         public static void DequeueEmpty()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+
+            Should.Throw<InvalidOperationException>(() => {
+                queue.Dequeue();
+            });
+            
         }
 
 
         [Fact]
         public static void Peek()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            queue.Enqueue(5);
+
+            queue.Peek().ShouldBe(5);
         }
 
 
         [Fact]
         public static void PeekEmpty()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            int? currentElement = queue.Peek();
+
+            currentElement.ShouldBeNull();
         }
 
 
         [Fact]
         public static void Dequeue()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            for (int i = 0; i < 15; i++)
+                queue.Dequeue().ShouldBe(i);
         }
 
 
         [Fact]
         public static void Clear()
         {
-            throw new NotImplementedException();
+            SimpleQueue<int> queue = new SimpleQueue<int>();
+            for (int i = 0; i < 15; i++)
+                queue.Dequeue();
+
+            queue.Clear();
+            queue.Count.ShouldBe(0);
+            queue.Peek().ShouldBeNullOrEmpty();
         }
 
 
