@@ -19,7 +19,7 @@ namespace Logic.FT_RenderQueue.Classes
         private Task? loopTask;
         public WorkerStatus Status { get; set;  }
         public Guid ID { get; init; }
-        private RenderJob? assignedJob;
+        public RenderJob? assignedJob { get; private set; }
         private Queue<RenderWorker> _returnQueue;
         public RenderWorker(Queue<RenderWorker> returnQueue)
         {
@@ -45,7 +45,18 @@ namespace Logic.FT_RenderQueue.Classes
             if (Status != WorkerStatus.Idle)
                 throw new InvalidOperationException($"Unable to pick up job. Not Idle.");
 
-            Process.Start("explorer.exe"); // https://stackoverflow.com/questions/1746079/how-can-i-open-windows-explorer-to-a-certain-directory-from-within-a-wpf-app
+            bool getDirectorySuccess = JobOutService.Instance.GetOutputDirectory(proj, out string outputLocation);
+            if (!getDirectorySuccess)
+            {
+                foreach (FrameTask task in assignedJob.TotalFrames)
+                    task.Status = FrameStatus.Failed;
+
+                assignedJob.Status = JobStatus.Failed;
+                Status = WorkerStatus.Idle;
+                CurrentFrame = null;
+            }
+
+            Process.Start("explorer.exe", outputLocation); // https://stackoverflow.com/questions/1746079/how-can-i-open-windows-explorer-to-a-certain-directory-from-within-a-wpf-app
             foreach (FrameTask task in assignedJob.TotalFrames)
             {
                 currentTasks.Add(task);
@@ -54,6 +65,7 @@ namespace Logic.FT_RenderQueue.Classes
                 task.Status = FrameStatus.Processing;
 
                 await Task.Delay((int)proj.AverageRenderTime);
+                JobOutService.Instance.RenderFrame(task, outputLocation);
 
                 task.Status = FrameStatus.Completed;
                 Status = WorkerStatus.Idle;

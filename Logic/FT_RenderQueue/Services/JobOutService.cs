@@ -21,11 +21,35 @@ namespace Logic.FT_RenderQueue.Services
         }
 
 
-        public void RenderFrame(FrameTask task)
+        public void RenderFrame(FrameTask task, string outputLocation)
         {
+            Console.WriteLine($"Location: {outputLocation}");
 
+            string fileOut = $"{task.Project.Name}.png";
+            string fullPath = Path.Combine(outputLocation, fileOut);
+
+            File.WriteAllText(fullPath+ fileOut, string.Empty);
+            Console.WriteLine($"{task.ID}");
         }
 
+
+        public bool GetOutputDirectory(RenderProject proj, out string path)
+        {
+            string outputDir = proj.OutputDirectory ?? "";
+            try
+            {
+                string folderName = $"R_{proj.Name}_" + DateTime.Now.ToString("HH_mm_ss");
+                string targetPath = Path.Combine(proj.OutputDirectory, folderName);
+                Directory.CreateDirectory(targetPath);
+                path = targetPath;
+                return true;
+            }
+            catch
+            {
+                path = string.Empty;
+                return false;
+            }
+        }
 
     }
 }
