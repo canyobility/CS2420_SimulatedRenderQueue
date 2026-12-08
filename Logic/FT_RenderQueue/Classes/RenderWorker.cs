@@ -52,6 +52,7 @@ namespace Logic.FT_RenderQueue.Classes
                 task.Status = FrameStatus.Processing;
 
                 await Task.Delay((int)proj.AverageRenderTime);
+                Console.WriteLine("Rendered frame");
 
                 task.Status = FrameStatus.Completed;
                 Status = WorkerStatus.Idle;
@@ -85,7 +86,8 @@ namespace Logic.FT_RenderQueue.Classes
                 {
                     bool foundJob = ProjectManagementService.Instance.FindProject(assignedJob.ProjectID, out RenderProject? proj);
                     await ProcessTaskAsync(proj!);
-                    Console.WriteLine("Render completed");
+                    assignedJob = null;
+                    Console.WriteLine("RAN");
                 }
 
             }
