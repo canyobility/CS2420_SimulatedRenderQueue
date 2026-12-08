@@ -12,9 +12,8 @@ namespace Logic.FT_RenderQueue.Classes
         public Guid ProjectID { get; init;  }
         public DateTimeOffset StartDate { get; init; }
         public double AverageRenderTime { get; internal set; }
-
+        public string OutputDirectory { get; set; }
         internal int priority;
-        private string FramesDirectory;
 
 
         internal RenderProject(string name, string description, int defaultPriority)

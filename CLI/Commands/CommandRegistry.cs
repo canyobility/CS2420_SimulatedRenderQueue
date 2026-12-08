@@ -56,6 +56,18 @@ namespace CLI.Commands
             {
                 "getjob pro",
                 new Command("Get Jobs Processing", "Preview a list of the active jobs (& their frames) currently being rendered.", RenderQueueCommands.GetJobsProcessing)
+            },
+
+
+            {
+                "set out",
+                new Command("Set Output Location", "Set the output path of a specified project..", RenderQueueCommands.SetOutputLocation)
+            },
+
+            { 
+                "get out",
+                new Command("Get Output location", "Preview the path attached to a specified project..", RenderQueueCommands.GetOutputLocation)
+
             }
 
         };

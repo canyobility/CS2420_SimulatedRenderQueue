@@ -6,7 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-
+// Using windows form. 
+// I am not fully familier with this API, and may not be able to fully explain it. 
+using System.Windows.Forms;
 
 namespace CLI.Commands.SystemCommands
 {
@@ -139,6 +141,81 @@ namespace CLI.Commands.SystemCommands
         }
 
 
+        public static void SetOutputLocation()
+        {
+            if (ProjectManagementService.projectList.Count == 0)
+            {
+                CLIHelpers.Warn("No projects found. Aborting.");
+                return;
+            }
 
+            bool success = CLIHelpers.RequestProject("Project Name: ", out RenderProject? proj);
+
+            if (!success)
+            {
+                Console.WriteLine("Operation Fail.");
+                return;
+            }
+
+            Console.WriteLine("Project output Directory");
+            
+            // https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.folderbrowserdialog?view=windowsdesktop-11.0
+            using var dialog = new FolderBrowserDialog
+            {
+                Description = "Select the project output directory",
+                UseDescriptionForTitle = true,
+                ShowNewFolderButton = true,   
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+            };
+
+
+            string path = dialog.SelectedPath;
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                proj.OutputDirectory = dialog.SelectedPath;
+                Console.WriteLine($"Set proj");
+                return;
+            }
+            else
+            {
+                CLIHelpers.Warn($"Unexpected error with path `{dialog.SelectedPath}`. See {dialog.ShowDialog()}");
+                bool tryAgain = CLIHelpers.RequestBool("Try again?");
+
+                if (tryAgain)
+                    SetOutputLocation();
+                else
+                    Console.WriteLine("Operation Fail. Aborting.");
+            }
+        }
+
+
+        public static void GetOutputLocation()
+        {
+            if (ProjectManagementService.projectList.Count == 0)
+            {
+                CLIHelpers.Warn("No projects found. Aborting.");
+                return;
+            }
+
+            bool success = CLIHelpers.RequestProject("Project Name: ", out RenderProject? proj);
+            if (!success)
+            {
+                Console.WriteLine("Operation Fail. Aborting.");
+                return;
+            }
+
+
+            Console.WriteLine($"Project: ");
+            Console.WriteLine($"     N: {proj.Name} ");
+            
+            if (proj.OutputDirectory == null)
+            {
+                CLIHelpers.Warn($"  O: `{proj.Name}` output unspecified.", ConsoleColor.Yellow);
+                return;
+            }
+
+            Console.WriteLine($"     O: {proj.OutputDirectory} ");
+        }
     }
 }

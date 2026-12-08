@@ -95,6 +95,8 @@ public class CLIHelpers
 
 public class Program
 {
+    // Marked STATThread for windows form api.
+    [STAThread]
     public static void Main()
     {
         Console.WriteLine("INIT Simulated Render Queue.");

@@ -3,6 +3,7 @@ using Logic.FT_RenderQueue.Services;
 using Source.Assignments.HeapsAndPriorityQueues;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 
@@ -44,6 +45,7 @@ namespace Logic.FT_RenderQueue.Classes
             if (Status != WorkerStatus.Idle)
                 throw new InvalidOperationException($"Unable to pick up job. Not Idle.");
 
+            Process.Start("explorer.exe"); // https://stackoverflow.com/questions/1746079/how-can-i-open-windows-explorer-to-a-certain-directory-from-within-a-wpf-app
             foreach (FrameTask task in assignedJob.TotalFrames)
             {
                 currentTasks.Add(task);
@@ -52,7 +54,6 @@ namespace Logic.FT_RenderQueue.Classes
                 task.Status = FrameStatus.Processing;
 
                 await Task.Delay((int)proj.AverageRenderTime);
-                Console.WriteLine("Rendered frame");
 
                 task.Status = FrameStatus.Completed;
                 Status = WorkerStatus.Idle;
@@ -87,7 +88,6 @@ namespace Logic.FT_RenderQueue.Classes
                     bool foundJob = ProjectManagementService.Instance.FindProject(assignedJob.ProjectID, out RenderProject? proj);
                     await ProcessTaskAsync(proj!);
                     assignedJob = null;
-                    Console.WriteLine("RAN");
                 }
 
             }
