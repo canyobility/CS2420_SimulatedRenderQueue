@@ -67,7 +67,7 @@ namespace Source.Assignments.HeapsAndPriorityQueues
             this._heap = heap;
         }
         public HeapBucket<T>? Peek() => _heap.Peek(); 
-        public HeapBucket<T>[] TotalItems { get => _heap.Array;  }
+        public HeapBucket<T>[] TotalItems { get => _heap.Array;  } // Note: Terrible name caused an error. Needs renamed in post cleanup. 
         public int Count => _heap.Count;
         public bool IsEmpty => _heap.IsEmpty;
 

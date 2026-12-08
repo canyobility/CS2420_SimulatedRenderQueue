@@ -34,7 +34,6 @@ namespace Logic.FT_RenderQueue.Services
                                           range,
                                           priority
                 );
-
                 RenderQueue.Enqueue(job, priority);
                 status = JobStatus.Queued;
                 return job.JobID;

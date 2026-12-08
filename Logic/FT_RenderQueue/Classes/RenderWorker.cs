@@ -12,18 +12,20 @@ namespace Logic.FT_RenderQueue.Classes
     {
         public static List<FrameTask> currentTasks { get; private set;  }
         public CancellationToken CancellationToken { get; private set; }
+        public FrameTask? CurrentFrame { get; private set; }
         private CancellationTokenSource cancellation;
+        
         private Task? loopTask;
         public WorkerStatus Status { get; set;  }
         public Guid ID { get; init; }
-        private FrameTask? assignment;
-
-        public RenderWorker()
+        private RenderJob? assignedJob;
+        private Queue<RenderWorker> _returnQueue;
+        public RenderWorker(Queue<RenderWorker> returnQueue)
         {
             currentTasks = new List<FrameTask>();
             Status = WorkerStatus.Offline;
+            _returnQueue = returnQueue;
             ID = Guid.NewGuid();
-            assignment = null;
         }
 
 
@@ -37,22 +39,34 @@ namespace Logic.FT_RenderQueue.Classes
         }
 
 
-        public async Task ProcessTaskAsync(FrameTask task, RenderProject proj)
+        public async Task ProcessTaskAsync(RenderProject proj)
         {
             if (Status != WorkerStatus.Idle)
                 throw new InvalidOperationException($"Unable to pick up job. Not Idle.");
 
-            currentTasks.Add(task);
-            Status = WorkerStatus.Processing;
-            task.Status = FrameStatus.Processing;
+            foreach (FrameTask task in assignedJob.TotalFrames)
+            {
+                currentTasks.Add(task);
+                CurrentFrame = task;
+                Status = WorkerStatus.Processing;
+                task.Status = FrameStatus.Processing;
 
-            await Task.Delay((int)proj.AverageRenderTime);
+                await Task.Delay((int)proj.AverageRenderTime);
 
-            currentTasks.Remove(task);
-            Status = WorkerStatus.Idle;
-            task.Status = FrameStatus.Completed;
+                task.Status = FrameStatus.Completed;
+                Status = WorkerStatus.Idle;
+                currentTasks.Remove(task);
+                CurrentFrame = null;
+            }
 
             // Send results to JobOutService once it is completed.
+            // NOTE: This is terrible design. 
+            _returnQueue.Enqueue(this);
+        }
+
+        public void Assign(RenderJob job)
+        {
+            assignedJob = job;
         }
 
         public void Stop() => throw new NotImplementedException();
@@ -62,10 +76,17 @@ namespace Logic.FT_RenderQueue.Classes
             while (!CancellationToken.IsCancellationRequested)
             {
                 await Task.Delay(500, CancellationToken);
-                if (assignment == null)
+
+                if (assignedJob == null)
+                { 
                     continue;
+                }
                 else
-                    await ProcessTaskAsync(assignment, assignment.Project);
+                {
+                    bool foundJob = ProjectManagementService.Instance.FindProject(assignedJob.ProjectID, out RenderProject? proj);
+                    await ProcessTaskAsync(proj!);
+                    Console.WriteLine("Render completed");
+                }
 
             }
         }

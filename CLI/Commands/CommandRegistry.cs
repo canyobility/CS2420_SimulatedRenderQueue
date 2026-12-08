@@ -44,12 +44,18 @@ namespace CLI.Commands
 
             {
                 "getjob enq",
-                new Command("Get Jobs Enqued", "Preview a list of all active jobs in the queue", RenderQueueCommands.GetJobs)
+                new Command("Get Jobs Enqued", "Preview a list of all active jobs in the queue", RenderQueueCommands.GetJobsQueued)
             },
 
             {
                 "getwkr",
                 new Command("Get Workers", "Gets all avalabile workers", RenderQueueCommands.GetWorkers)
+            },
+
+
+            {
+                "getjob pro",
+                new Command("Get Jobs Processing", "Preview a list of the active jobs (& their frames) currently being rendered.", RenderQueueCommands.GetJobsProcessing)
             }
 
         };

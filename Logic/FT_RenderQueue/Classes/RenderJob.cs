@@ -7,29 +7,30 @@ namespace Logic.FT_RenderQueue.Classes
 {
     public class RenderJob
     {
-        private FrameTask[] frames { get; init; }
+        public FrameTask[] TotalFrames { get; init; }
 
         public Guid JobID { get; init; }
         public Guid ProjectID { get; init; }
         public DateTimeOffset TimeCreated { get; init;  }
         public string Name { get; set; }
         public int Priority { get; set; }
-        public FrameRange Range { get; private set; }
+        public FrameRange FrameRange { get; private set; }
         public JobStatus Status { get; private set;  }
             
     
         public RenderJob(Guid ProejctId, string name, FrameRange frameRange, int priority)
         {
             TimeCreated = DateTimeOffset.Now;
+            FrameRange = frameRange;
             JobID = Guid.NewGuid();
-            Range = frameRange;
+            ProjectID = ProejctId;
             Name = name;
 
-            int ArraySize = (Range.GetSum());
-            frames = new FrameTask[ArraySize];
+            int ArraySize = (FrameRange.GetSum());
+            TotalFrames = new FrameTask[ArraySize];
 
-            for (int i = Range.StartFrame; i < Range.EndFrame; i++)
-                frames[(i - Range.StartFrame)] = new FrameTask(this, ProjectID, i);
+            for (int i = FrameRange.StartFrame; i < FrameRange.EndFrame; i++)
+                TotalFrames[(i - FrameRange.StartFrame)] = new FrameTask(this, ProjectID, i);
         }
     }
 

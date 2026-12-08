@@ -15,7 +15,7 @@ namespace Logic.FT_RenderQueue.Classes
     {
         private List<RenderWorker> workers;
         public List<RenderWorker> Workers { get => workers; }
-        private Queue<Guid> workersIdle { get; set; }
+        private Queue<RenderWorker> workersIdle { get; set; }
         public bool IsRunning { get; private set; }
 
         public CancellationToken CancellationToken { get; private set; }
@@ -26,12 +26,19 @@ namespace Logic.FT_RenderQueue.Classes
         public NodeSchedular()
         {
             workers = new List<RenderWorker>();
+            workersIdle = new Queue<RenderWorker>();
 
             // Hard code 4 render workers. 
-            workers.Add(new RenderWorker());
-            workers.Add(new RenderWorker());
-            workers.Add(new RenderWorker());
-            workers.Add(new RenderWorker());
+            workers.Add(new RenderWorker(workersIdle));
+            workers.Add(new RenderWorker(workersIdle));
+            workers.Add(new RenderWorker(workersIdle));
+            workers.Add(new RenderWorker(workersIdle));
+
+            foreach (RenderWorker worker in Workers)
+            {
+                workersIdle.Enqueue(worker);
+                worker.Start();
+            }
         }
 
 
@@ -57,7 +64,12 @@ namespace Logic.FT_RenderQueue.Classes
             {
                 await Task.Delay(500, CancellationToken);
 
-                HeapBucket<RenderJob>? head = JobInService.Instance.RenderQueue.Peek();
+                if (workersIdle.Count() != 0 && JobInService.Instance.RenderQueue.Count != 0)
+                {
+                    RenderJob job = JobInService.Instance.RenderQueue.Dequeue();
+                    RenderWorker worker = workersIdle.Dequeue();
+                    worker.Assign(job);
+                }
             }
         }
     }

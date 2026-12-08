@@ -1,4 +1,5 @@
 ﻿using Logic.FT_RenderQueue.Classes;
+using Logic.FT_RenderQueue.Enums;
 using Logic.FT_RenderQueue.Services;
 using Source.Assignments.HeapsAndPriorityQueues;
 using System;
@@ -73,22 +74,59 @@ namespace CLI.Commands.SystemCommands
         }
 
 
-        public static void GetJobs()
+        public static void GetJobsQueued()
         {
             PriQueue<RenderJob> queue = JobInService.Instance.RenderQueue;
             Console.WriteLine("Jobs Enqueud:");
+
+            if (queue.Count == 0)
+            {
+                Console.WriteLine("No jobs sitting in queue.");
+                return;
+            }    
+
             foreach (HeapBucket<RenderJob> item in queue.TotalItems)
             {
 
                 Console.WriteLine($"     - N:{item.Value.Name} " +
                                   $" ID: {item.Value.JobID}" +
                                   $" Pri: {item.Priority}" +
-                                  $" R: ({item.Value.Range.StartFrame}-{item.Value.Range.EndFrame})" +
+                                  $" R: ({item.Value.FrameRange.StartFrame}-{item.Value.FrameRange.EndFrame})" +
                                   $" D: {item.Value.TimeCreated}" +
                                   $" S: {item.Value.Status}");
             }
         }
 
+        public static void GetJobsProcessing()
+        {
+            List<RenderWorker> workers = JobInService.Instance.schedular.Workers;
+            if (workers.Count == 1)
+            {
+                Console.WriteLine("No jobs processing.");
+                return;
+            }    
+
+
+            if (JobInService.IsRunning == false)
+            {
+                Console.WriteLine("Farm is deactivated.");
+            }
+
+
+            foreach (RenderWorker worker in workers)
+            {
+                if (worker.Status != WorkerStatus.Processing)
+                    continue;
+
+                FrameTask item = worker.CurrentFrame;
+
+                Console.WriteLine($"     - N:{item.Frame}" +
+                                  $" S: {item.Status}" +
+                                  $" Proj ID: {item.Project.ProjectID}" +
+                                  $" PJob{item.ParentJob.JobID}");
+
+            }
+        }
 
         public static void GetWorkers()
         {
@@ -99,5 +137,8 @@ namespace CLI.Commands.SystemCommands
                 Console.WriteLine($"    - ID: {worker.ID} S: {worker.Status}" + "\n");
             }
         }
+
+
+
     }
 }
