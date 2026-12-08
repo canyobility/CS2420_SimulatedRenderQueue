@@ -5,13 +5,17 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+
+
 namespace CLI.Commands.SystemCommands
 {
     public static class RenderQueueCommands
     {
+        static JobInService JobInService = JobInService.Instance;
+        static ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
+        
         public static void GetProjects()
         {
-            ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
 
             Console.WriteLine("PROJECTS: ");
             foreach (RenderProject project in ProjectManagementService.projectList)
@@ -35,8 +39,6 @@ namespace CLI.Commands.SystemCommands
 
         public static void StartFarm()
         {
-            JobInService JobInService = JobInService.Instance;
-
             if (JobInService.IsRunning == true)
             {
                 Console.WriteLine("Farm already running.");
@@ -51,7 +53,6 @@ namespace CLI.Commands.SystemCommands
 
         public static void FarmStatus()
         {
-            JobInService JobInService = JobInService.Instance;
             Console.WriteLine($"Farm Status: Farm: {JobInService.IsRunning}" +
                               $"             Node Schedular: {JobInService.Instance.schedular.IsRunning}");
         }
@@ -59,7 +60,6 @@ namespace CLI.Commands.SystemCommands
 
         public static void SubmitJob()
         {
-            JobInService JobInService = JobInService.Instance;
             bool success = CLIHelpers.RequestProject("Project Name: ", out RenderProject project);
             if (!success)
                 return;
@@ -87,6 +87,12 @@ namespace CLI.Commands.SystemCommands
                                   $" D: {item.Value.TimeCreated}" +
                                   $" S: {item.Value.Status}");
             }
+        }
+
+
+        public static void MakeRenderWorker()
+        {
+            
         }
     }
 }

@@ -30,12 +30,39 @@ namespace Logic.FT_RenderQueue.Services
         }
 
 
-        public bool FindProjectByName(string projectName, out RenderProject? project)
+        /// <summary>
+        /// Returns the project of matching name.
+        /// </summary>
+        /// <param name="projectName"></param>
+        /// <param name="project"></param>
+        /// <returns></returns>
+        public bool FindProject(string projectName, out RenderProject? project)
         {
             foreach (RenderProject proj in ProjectManagementService.Instance.projectList)
             {
                 project = proj;
                 if (proj.Name == projectName)
+                    return true;
+            }
+
+            project = null;
+            return false;
+        }
+
+
+
+        /// <summary>
+        /// Returns the project of matching ID.
+        /// </summary>
+        /// <param name="projectID"></param>
+        /// <param name="project"></param>
+        /// <returns></returns>
+        public bool FindProject(Guid projectID, out RenderProject? project)
+        {
+            foreach (RenderProject proj in ProjectManagementService.Instance.projectList)
+            {
+                project = proj;
+                if (proj.ProjectID == projectID)
                     return true;
             }
 

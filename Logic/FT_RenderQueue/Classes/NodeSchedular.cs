@@ -40,11 +40,6 @@ namespace Logic.FT_RenderQueue.Classes
                 await Task.Delay(500, CancellationToken);
 
                 HeapBucket<RenderJob>? head = JobInService.Instance.RenderQueue.Peek();
-
-                if (head != null)
-                {
-                    Console.WriteLine($"Job Found: ({head}).");
-                }
             }
         }
     }

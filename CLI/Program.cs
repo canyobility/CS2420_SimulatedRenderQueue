@@ -65,7 +65,7 @@ public class CLIHelpers
             RenderQueueCommands.GetProjects();
             
             string projectName = Console.ReadLine() ?? string.Empty;
-            bool projectExists = ProjectManagementService.Instance.FindProjectByName(projectName, out RenderProject? proj);
+            bool projectExists = ProjectManagementService.Instance.FindProject(projectName, out RenderProject? proj);
 
             if (!projectExists)
             {
@@ -108,6 +108,8 @@ public class Program
         );
         while (running)
         {
+            if (JobInService.Instance.IsRunning)
+                Console.WriteLine("[ RUNNING ]");
             string input = CLIHelpers.RequestInformation("CLI: ");
 
             if (!CommandRegistry.commands.ContainsKey(input))
