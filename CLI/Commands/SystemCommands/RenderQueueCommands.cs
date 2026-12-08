@@ -35,7 +35,13 @@ namespace CLI.Commands.SystemCommands
             string desc = CLIHelpers.RequestInformation("Enter a project description: ");
             
             ProjectManagementService.RegisterProject(name, desc);
-            Console.WriteLine("Success");
+
+            Console.WriteLine("Project Instanciation Success.");
+
+            bool attachOutput = CLIHelpers.RequestBool("Specify Path? ");
+            if (attachOutput)
+                SetOutputLocation();
+
             GetProjects();
         }
 
