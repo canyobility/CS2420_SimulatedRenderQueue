@@ -14,13 +14,15 @@ namespace Logic.FT_RenderQueue.Classes
         public CancellationToken CancellationToken { get; private set; }
         private CancellationTokenSource cancellation;
         private Task? loopTask;
-        public WorkerStatus Status { get; private set;  }
+        public WorkerStatus Status { get; set;  }
+        public Guid ID { get; init; }
         private FrameTask? assignment;
 
         public RenderWorker()
         {
             currentTasks = new List<FrameTask>();
             Status = WorkerStatus.Offline;
+            ID = Guid.NewGuid();
             assignment = null;
         }
 

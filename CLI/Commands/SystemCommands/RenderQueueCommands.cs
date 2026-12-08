@@ -90,9 +90,14 @@ namespace CLI.Commands.SystemCommands
         }
 
 
-        public static void MakeRenderWorker()
+        public static void GetWorkers()
         {
-            
+            Console.WriteLine($"WORKERS (${JobInService.schedular.Workers.Count})");
+
+            foreach (RenderWorker worker in JobInService.schedular.Workers)
+            {
+                Console.WriteLine($"    - ID: {worker.ID} S: {worker.Status}" + "\n");
+            }
         }
     }
 }
