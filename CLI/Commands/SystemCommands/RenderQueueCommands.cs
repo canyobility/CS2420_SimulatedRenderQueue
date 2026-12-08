@@ -35,6 +35,13 @@ namespace CLI.Commands.SystemCommands
         public static void StartFarm()
         {
             JobInService JobInService = JobInService.Instance;
+
+            if (JobInService.IsRunning == true)
+            {
+                Console.WriteLine("Farm already running.");
+                return;
+            }
+
             Console.WriteLine("Starting");
             JobInService.StartFarm();
             Console.WriteLine("Startup completed.");
@@ -45,6 +52,21 @@ namespace CLI.Commands.SystemCommands
         {
             JobInService JobInService = JobInService.Instance;
             Console.WriteLine($"Farm Status: R: {JobInService.IsRunning}");
+        }
+
+
+        public static void SubmitJob()
+        {
+            JobInService JobInService = JobInService.Instance;
+            bool success = CLIHelpers.RequestProject("Project Name: ", out RenderProject project);
+            if (!success)
+                return;
+
+            int startFrame = CLIHelpers.RequestInt("Start Frame:"); 
+            int endFrame = CLIHelpers.RequestInt("End Frame:");
+            int priority = CLIHelpers.RequestInt("Job Priority");
+            
+            JobInService.RegisterJob(ref project!, new FrameRange(startFrame, endFrame), priority, out _);
         }
     }
 }

@@ -1,4 +1,7 @@
 ﻿using CLI.Commands;
+using CLI.Commands.SystemCommands;
+using Logic.FT_RenderQueue.Classes;
+using Logic.FT_RenderQueue.Services;
 
 public class CLIHelpers
 {
@@ -9,6 +12,78 @@ public class CLIHelpers
         return (Console.ReadLine() ?? string.Empty).Trim().ToLower();
     }
 
+
+    public static int RequestInt(string question)
+    {
+        int output = 0;
+
+        while (true)
+        {
+            try
+            {
+                Console.WriteLine(question);
+                bool success = int.TryParse(Console.ReadLine(), out output);
+                
+                if (success)
+                    return output;
+            }
+            catch
+            {
+                Warn($"Could not evalulate `{output}` to int.");
+            }
+        }
+    }
+
+
+    public static bool RequestBool(string question)
+    {
+        while (true)
+        {
+            string input = RequestInformation($"[y/n]: {question}");
+
+            if (input == "y")
+                return true;
+            else if (input == "n")
+                return false;
+
+            Warn("Input unexpected. Expect y/n.");
+        }
+    }
+
+    public static bool RequestProject(string question, out RenderProject? project)
+    {
+        while (true)
+        {
+            if (ProjectManagementService.Instance.projectList.Count == 0)
+            {
+                Warn("No projects exist! Aborting.");
+                project = null;
+                return false;
+            }
+            
+            Console.WriteLine($"[PROJECT NAME]: {question}");
+            RenderQueueCommands.GetProjects();
+            
+            string projectName = Console.ReadLine() ?? string.Empty;
+            bool projectExists = ProjectManagementService.Instance.FindProjectByName(projectName, out RenderProject? proj);
+
+            if (!projectExists)
+            {
+                Warn($"Project of name `{projectName}` was not found.");
+                bool escapeKey = RequestBool("Terminate? ");
+                if (escapeKey == true)
+                {
+                    project = null;
+                    return false;
+                }
+
+                continue;
+            }
+
+            project = proj;
+            return true;
+        }
+    }
 
     public static void Warn(string warning, ConsoleColor warnColor = ConsoleColor.Red)
     {

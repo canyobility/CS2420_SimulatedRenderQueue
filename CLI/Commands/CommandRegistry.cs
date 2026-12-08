@@ -34,6 +34,12 @@ namespace CLI.Commands
             {
                 "farm stat",
                 new Command("Farm Status", "Preview current farm status.", RenderQueueCommands.FarmStatus)
+            },
+
+
+            {
+                "mkjob",
+                new Command("Register Job", "Register a new render job to the render queue.", RenderQueueCommands.SubmitJob)
             }
 
         };

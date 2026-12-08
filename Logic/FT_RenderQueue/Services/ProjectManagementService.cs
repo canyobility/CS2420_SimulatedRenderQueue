@@ -28,5 +28,19 @@ namespace Logic.FT_RenderQueue.Services
 
             return project;
         }
+
+
+        public bool FindProjectByName(string projectName, out RenderProject? project)
+        {
+            foreach (RenderProject proj in ProjectManagementService.Instance.projectList)
+            {
+                project = proj;
+                if (proj.Name == projectName)
+                    return true;
+            }
+
+            project = null;
+            return false;
+        }
     }
 }
