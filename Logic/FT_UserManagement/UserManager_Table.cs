@@ -12,10 +12,13 @@ public class UserManager_Table
         }
     }
     private readonly HashNode[] dataMap;
+    private readonly AVL_Tree[] trees;
+
 
     public UserManager_Table(int size = 7)
     {
         dataMap = new HashNode[size];
+        trees = new AVL_Tree[size];
     }
 
     private int Hash(string key)
@@ -32,11 +35,18 @@ public class UserManager_Table
     {
         int index = Hash(key);
         HashNode temp = dataMap[index];
+        AVL_Tree tempTree = trees[index];
         if (temp == null)
         {
             dataMap[index] = new HashNode(key, value);
             return;
         }
+        if (tempTree == null)
+        {
+            trees[index] = new AVL_Tree(value);
+            return;
+        }
+        
         while (true)
         {
             if (temp.Key.Equals(key))
