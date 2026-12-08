@@ -15,7 +15,7 @@ namespace Logic.FT_RenderQueue.Services
         public bool IsRunning => schedular?.IsRunning ?? false;
 
         public PriQueue<RenderJob> RenderQueue { get; private set; }
-        private NodeSchedular schedular;
+        public NodeSchedular schedular;
         private JobInService() 
         {
             RenderQueue = new PriQueue<RenderJob>(new MinHeap<RenderJob>());

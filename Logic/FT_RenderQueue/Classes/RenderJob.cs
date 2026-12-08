@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Logic.FT_RenderQueue.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -13,7 +14,8 @@ namespace Logic.FT_RenderQueue.Classes
         public DateTimeOffset TimeCreated { get; init;  }
         public string Name { get; set; }
         public int Priority { get; set; }
-        public FrameRange Range { get; set; }
+        public FrameRange Range { get; private set; }
+        public JobStatus Status { get; private set;  }
             
     
         public RenderJob(Guid ProejctId, string name, FrameRange frameRange, int priority)

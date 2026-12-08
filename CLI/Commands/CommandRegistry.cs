@@ -40,6 +40,11 @@ namespace CLI.Commands
             {
                 "mkjob",
                 new Command("Register Job", "Register a new render job to the render queue.", RenderQueueCommands.SubmitJob)
+            },
+
+            {
+                "getjob enq",
+                new Command("Get Jobs Enqued", "Preview a list of all active jobs in the queue", RenderQueueCommands.GetJobs)
             }
 
         };

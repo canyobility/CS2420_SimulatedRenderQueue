@@ -15,7 +15,7 @@ namespace Source.Assignments.HeapsAndPriorityQueues
         public int Count { get; }
         public bool IsEmpty { get; }
         public HeapBucket<T>? Root { get;  }
-
+        public HeapBucket<T>[] Array { get;  }
         // Methods
         public HeapBucket<T> Push(T value, int priority);
         public HeapBucket<T> Pop();
@@ -59,6 +59,7 @@ namespace Source.Assignments.HeapsAndPriorityQueues
     internal class MinHeap<T> : IHeap<T>
     {
         internal HeapBucket<T>[] _array;
+        public HeapBucket<T>[] Array { get => _array; }
         private int _index; 
         public int Count => _index;
         public bool IsEmpty => Count == 0;
@@ -82,7 +83,7 @@ namespace Source.Assignments.HeapsAndPriorityQueues
         /// <returns></returns>
         public HeapBucket<T>? Peek()
         {
-            if (IsEmpty) throw new InvalidOperationException();
+            if (IsEmpty) return null;
             return Root;
         }
 

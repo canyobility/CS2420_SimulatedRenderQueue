@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Logic.FT_RenderQueue.Services;
+using Source.Assignments.HeapsAndPriorityQueues;
+using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using System.Reflection;
 using System.Text;
-
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -36,8 +37,14 @@ namespace Logic.FT_RenderQueue.Classes
         {
             while (!CancellationToken.IsCancellationRequested)
             {
-                await Task.Delay(100, CancellationToken);
-                throw new NotImplementedException();
+                await Task.Delay(500, CancellationToken);
+
+                HeapBucket<RenderJob>? head = JobInService.Instance.RenderQueue.Peek();
+
+                if (head != null)
+                {
+                    Console.WriteLine($"Job Found: ({head}).");
+                }
             }
         }
     }

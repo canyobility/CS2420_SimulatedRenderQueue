@@ -1,5 +1,6 @@
 ﻿using Logic.FT_RenderQueue.Classes;
 using Logic.FT_RenderQueue.Services;
+using Source.Assignments.HeapsAndPriorityQueues;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -51,7 +52,8 @@ namespace CLI.Commands.SystemCommands
         public static void FarmStatus()
         {
             JobInService JobInService = JobInService.Instance;
-            Console.WriteLine($"Farm Status: R: {JobInService.IsRunning}");
+            Console.WriteLine($"Farm Status: Farm: {JobInService.IsRunning}" +
+                              $"             Node Schedular: {JobInService.Instance.schedular.IsRunning}");
         }
 
 
@@ -67,6 +69,24 @@ namespace CLI.Commands.SystemCommands
             int priority = CLIHelpers.RequestInt("Job Priority");
             
             JobInService.RegisterJob(ref project!, new FrameRange(startFrame, endFrame), priority, out _);
+            Console.WriteLine("Job submitted.");
+        }
+
+
+        public static void GetJobs()
+        {
+            PriQueue<RenderJob> queue = JobInService.Instance.RenderQueue;
+            Console.WriteLine("Jobs Enqueud:");
+            foreach (HeapBucket<RenderJob> item in queue.TotalItems)
+            {
+
+                Console.WriteLine($"     - N:{item.Value.Name} " +
+                                  $" ID: {item.Value.JobID}" +
+                                  $" Pri: {item.Priority}" +
+                                  $" R: ({item.Value.Range.StartFrame}-{item.Value.Range.EndFrame})" +
+                                  $" D: {item.Value.TimeCreated}" +
+                                  $" S: {item.Value.Status}");
+            }
         }
     }
 }
