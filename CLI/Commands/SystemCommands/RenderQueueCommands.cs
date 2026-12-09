@@ -4,6 +4,7 @@ using Logic.FT_RenderQueue.Services;
 using Source.Assignments.HeapsAndPriorityQueues;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 // Using windows form. 
@@ -222,6 +223,35 @@ namespace CLI.Commands.SystemCommands
             }
 
             Console.WriteLine($"     O: {proj.OutputDirectory} ");
+        }
+
+
+        public static void OpenRecent()
+        {
+            string lastFrame = JobOutService.Instance.lastRendered.Head!;
+            if (JobOutService.Instance.lastRendered.Count == 0 || lastFrame is null)
+            {
+                CLIHelpers.Warn("No frames have been rendered.");
+            }
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = lastFrame,
+                UseShellExecute = true
+            });
+        }
+
+
+        public static void GetRecent()
+        {
+            string lastFrame = JobOutService.Instance.lastRendered.Head!;
+            if (JobOutService.Instance.lastRendered.Count == 0 || lastFrame is null)
+            {
+                CLIHelpers.Warn("No frames have been rendered.");
+            }
+
+            Console.WriteLine("Saved Frames:");
+            Console.WriteLine(JobOutService.Instance.lastRendered.ToString());
         }
     }
 }

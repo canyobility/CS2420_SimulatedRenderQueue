@@ -64,11 +64,22 @@ namespace CLI.Commands
                 new Command("Set Output Location", "Set the output path of a specified project..", RenderQueueCommands.SetOutputLocation)
             },
 
-            { 
+            {
                 "get out",
                 new Command("Get Output location", "Preview the path attached to a specified project..", RenderQueueCommands.GetOutputLocation)
+            },
 
+            {
+                "lastf view",
+                new Command("Frame Vuew", "Open the last rendered frame in the default file viewer.", RenderQueueCommands.OpenRecent)
+            },
+
+
+            {
+                "lastf get",
+                new Command("Last Frames Get", "Return a list of all the saved frames", RenderQueueCommands.GetRecent)
             }
+
 
         };
 

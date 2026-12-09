@@ -12,7 +12,7 @@ namespace Logic.FT_RenderQueue.Services
         // Singleton enforcement.
         private static readonly Lazy<JobOutService> _instance = new Lazy<JobOutService>(() => new JobOutService());
         public static JobOutService Instance => _instance.Value;
-        public static CircularBuffer<string> lastRendered;
+        public CircularBuffer<string> lastRendered;
 
         public string OutputLocation { get; set; }
         public JobOutService()
@@ -23,12 +23,11 @@ namespace Logic.FT_RenderQueue.Services
 
         public void RenderFrame(FrameTask task, string outputLocation)
         {
-            Console.WriteLine($"Location: {outputLocation}");
-
             string fileName = $"{task.Frame}.png";
             string fullPath = Path.Combine(outputLocation, fileName);
 
             File.WriteAllText(fullPath, string.Empty);
+            JobOutService.Instance.lastRendered.Write(fullPath);
         }
 
 
