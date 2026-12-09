@@ -63,8 +63,14 @@ namespace CLI.Commands.SystemCommands
 
         public static void FarmStatus()
         {
-            Console.WriteLine($"Farm Status: Farm: {JobInService.IsRunning}" +
+            Console.WriteLine($"Farm Status: Farm: {JobInService.IsRunning}\n" +
                               $"             Node Schedular: {JobInService.Instance.schedular.IsRunning}");
+
+            Console.WriteLine($"             [WORKERS]({JobInService.schedular.Workers.Count}):");
+            foreach (RenderWorker worker in JobInService.schedular.Workers)
+            {
+                Console.WriteLine($"                + {worker.ID} -> {worker.Status}");
+            }    
         }
 
 
