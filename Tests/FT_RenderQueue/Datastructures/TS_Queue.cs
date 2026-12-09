@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Tests.FT_RenderQueue.CircularBuffer
+namespace Tests.FT_RenderQueue.Datastructures
 {
     public class TS_Queue
     {
@@ -113,6 +113,7 @@ namespace Tests.FT_RenderQueue.CircularBuffer
         {
             SimpleQueue<int> queue = new SimpleQueue<int>();
             queue.Clear();
+
         }
     }
 }
