@@ -10,6 +10,13 @@ public class UserManager_Table
         {
             Key = key;
             Value = value;
+            /*
+            // this breaks things
+            if (Next == null)
+            {
+                Next = new HashNode("", 0);
+            }
+            */
         }
     }
     */
