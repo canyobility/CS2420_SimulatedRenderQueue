@@ -16,8 +16,9 @@ namespace Logic.FT_RenderQueue.Classes
         public int Priority { get; set; }
         public FrameRange FrameRange { get; private set; }
         public JobStatus Status { get; set;  }
-            
-    
+        public int CompletedFrames { get; internal set; }
+
+
         public RenderJob(Guid ProejctId, string name, FrameRange frameRange, int priority)
         {
             TimeCreated = DateTimeOffset.Now;
@@ -37,6 +38,6 @@ namespace Logic.FT_RenderQueue.Classes
 
     public record FrameRange(int StartFrame, int EndFrame)
     {
-        public int GetSum() => Math.Abs(StartFrame) + Math.Abs(EndFrame);
+        public int GetSum() => Math.Abs(EndFrame - StartFrame) + 1;
     }
 }

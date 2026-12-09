@@ -229,7 +229,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
     {
         string stringOut = string.Empty;
 
-        string arrayRepresentation = string.Join(", ", this.Select(listing => listing.Value?.ToString()));
+        string arrayRepresentation = string.Join(", ", this.Select(listing => listing.Value?.ToString() ?? string.Empty));
         arrayRepresentation = $"[{arrayRepresentation}]";
 
         stringOut += $"CircularBuffer<{typeof(T)}>" + " {\n";

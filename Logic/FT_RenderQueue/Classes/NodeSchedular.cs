@@ -27,18 +27,22 @@ namespace Logic.FT_RenderQueue.Classes
         {
             workers = new List<RenderWorker>();
             workersIdle = new Queue<RenderWorker>();
+ 
+            RegisterWorker();
+        }
 
-            // Hard code 4 render workers. 
-            workers.Add(new RenderWorker(workersIdle));
-            workers.Add(new RenderWorker(workersIdle));
-            workers.Add(new RenderWorker(workersIdle));
-            workers.Add(new RenderWorker(workersIdle));
 
-            foreach (RenderWorker worker in Workers)
+        public void RegisterWorker()
+        {
+            RenderWorker worker = new RenderWorker(workersIdle);
+
+            if (IsRunning)
             {
                 workersIdle.Enqueue(worker);
                 worker.Start();
             }
+
+            workers.Add(worker);
         }
 
 
@@ -53,6 +57,12 @@ namespace Logic.FT_RenderQueue.Classes
             foreach (RenderWorker worker in Workers)
             {
                 worker.Status = Enums.WorkerStatus.Idle;
+            }
+
+            foreach (RenderWorker worker in Workers)
+            {
+                workersIdle.Enqueue(worker);
+                worker.Start();
             }
         }
 

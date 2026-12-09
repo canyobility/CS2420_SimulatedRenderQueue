@@ -16,9 +16,11 @@ namespace Logic.FT_RenderQueue.Classes
 
         public FrameTask(RenderJob parentJob, Guid ProjectID, int frame)
         {
+            ParentJob = parentJob;
             RenderProject proj;
             ID = Guid.NewGuid();
             Frame = frame;
+
             bool success = ProjectManagementService.Instance.FindProject(ProjectID, out proj);
 
             if (!success)

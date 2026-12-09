@@ -32,9 +32,27 @@ namespace CLI.Commands.SystemCommands
         public static void MakeProject()
         {
             ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
-            string name = CLIHelpers.RequestInformation("Enter a project name: ");
+             
+
+            string name = string.Empty;
+
+            while (true)
+            {
+                name = CLIHelpers.RequestInformation("Enter a project name: ");
+                bool duplicateExists = ProjectManagementService.FindProject(name, out _);
+
+                if (duplicateExists)
+                {
+                    CLIHelpers.Warn($"Project with name `{name}` already exists. Please input a unique name.");
+                }
+                else
+                {
+                    break;
+                }
+            }
+
             string desc = CLIHelpers.RequestInformation("Enter a project description: ");
-            
+
             ProjectManagementService.RegisterProject(name, desc);
 
             Console.WriteLine("Project Instanciation Success.");
@@ -102,6 +120,8 @@ namespace CLI.Commands.SystemCommands
 
             foreach (HeapBucket<RenderJob> item in queue.TotalItems)
             {
+                if (item?.Value == null)
+                    continue;
 
                 Console.WriteLine($"     - N:{item.Value.Name} " +
                                   $" ID: {item.Value.JobID}" +
@@ -115,13 +135,6 @@ namespace CLI.Commands.SystemCommands
         public static void GetJobsProcessing()
         {
             List<RenderWorker> workers = JobInService.Instance.schedular.Workers;
-            if (workers.Count == 1)
-            {
-                Console.WriteLine("No jobs processing.");
-                return;
-            }    
-
-
             if (JobInService.IsRunning == false)
             {
                 Console.WriteLine("Farm is deactivated.");
@@ -134,11 +147,13 @@ namespace CLI.Commands.SystemCommands
                     continue;
 
                 FrameTask item = worker.CurrentFrame;
+                int totalFrames = item.ParentJob.FrameRange.GetSum();
 
-                Console.WriteLine($"     - N:{item.Frame}" +
-                                  $" S: {item.Status}" +
-                                  $" Proj ID: {item.Project.ProjectID}" +
-                                  $" PJob{item.ParentJob.JobID}");
+                double completionPercentage = (((double)item.ParentJob.CompletedFrames / totalFrames) * 100);
+                Console.WriteLine($"     N:{item.Frame} (%{completionPercentage})" + "\n" +
+                                  $"     S: {item.Status}" + "\n" +
+                                  $"     Proj ID: {item.Project.ProjectID}" + "\n" +
+                                  $"     PJob{item.ParentJob.JobID}");
 
             }
         }
@@ -258,6 +273,14 @@ namespace CLI.Commands.SystemCommands
 
             Console.WriteLine("Saved Frames:");
             Console.WriteLine(JobOutService.Instance.lastRendered.ToString());
+        }
+
+
+        public static void RegisterWorker()
+        {
+            JobInService.Instance.schedular.RegisterWorker();
+
+
         }
     }
 }

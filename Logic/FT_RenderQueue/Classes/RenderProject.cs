@@ -25,7 +25,7 @@ namespace Logic.FT_RenderQueue.Classes
             Description = description;
             priority = defaultPriority;
 
-            AverageRenderTime = 300;
+            AverageRenderTime = 60 * (100); // 8 Seconds per-frame.
         }
 
 

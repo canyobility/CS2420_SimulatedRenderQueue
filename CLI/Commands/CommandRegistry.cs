@@ -78,8 +78,13 @@ namespace CLI.Commands
             {
                 "lastf get",
                 new Command("Last Frames Get", "Return a list of all the saved frames", RenderQueueCommands.GetRecent)
-            }
+            },
 
+
+            {
+                "wkr r",
+                new Command("Register Worker", "Regiesters a new render worker, to work on remaining frames.", RenderQueueCommands.RegisterWorker)
+            }
 
         };
 

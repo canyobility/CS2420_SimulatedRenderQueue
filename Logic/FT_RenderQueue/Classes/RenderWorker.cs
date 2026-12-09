@@ -62,19 +62,26 @@ namespace Logic.FT_RenderQueue.Classes
                 currentTasks.Add(task);
                 CurrentFrame = task;
                 Status = WorkerStatus.Processing;
+                
+                if (task is null)
+                {
+                    break;
+                }
+
                 task.Status = FrameStatus.Processing;
 
                 await Task.Delay((int)proj.AverageRenderTime);
                 JobOutService.Instance.RenderFrame(task, outputLocation);
 
                 task.Status = FrameStatus.Completed;
-                Status = WorkerStatus.Idle;
+                task.ParentJob.CompletedFrames++;
                 currentTasks.Remove(task);
                 CurrentFrame = null;
             }
 
             // Send results to JobOutService once it is completed.
             // NOTE: This is terrible design. 
+            Status = WorkerStatus.Idle;
             _returnQueue.Enqueue(this);
         }
 
