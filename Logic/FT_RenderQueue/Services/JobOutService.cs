@@ -25,11 +25,10 @@ namespace Logic.FT_RenderQueue.Services
         {
             Console.WriteLine($"Location: {outputLocation}");
 
-            string fileOut = $"{task.Project.Name}.png";
-            string fullPath = Path.Combine(outputLocation, fileOut);
+            string fileName = $"{task.Frame}.png";
+            string fullPath = Path.Combine(outputLocation, fileName);
 
-            File.WriteAllText(fullPath+ fileOut, string.Empty);
-            Console.WriteLine($"{task.ID}");
+            File.WriteAllText(fullPath, string.Empty);
         }
 
 
