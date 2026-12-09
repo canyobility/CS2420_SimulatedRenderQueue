@@ -3,9 +3,9 @@ using System.Xml;
 public class AVL_Tree
 {
     public AVL_Node Root { get; private set; }
-    public AVL_Tree(int value)
+    public AVL_Tree(int value, string key ="")
     {
-        Root = new AVL_Node(value);
+        Root = new AVL_Node(value, key);
     }
 
     private int getHeight(AVL_Node node)
@@ -45,24 +45,43 @@ public class AVL_Tree
 
         return y;
     }
-    public void Insert(int value)
+    public AVL_Node FindNode(int value, string key = "")
     {
-        Root = InsertNode(Root, value);
+        AVL_Node temp = Root;
+        if (temp == null)
+        {
+            return new AVL_Node(value, key);
+        }
+
+        if (value < temp.Value)
+        {
+            temp = InsertNode(temp.LeftChild, value, key);
+        }
+        else if (value > temp.Value)
+        {
+            temp.RightChild = InsertNode(temp.RightChild, value, key);
+        }
+        
+        return new AVL_Node(value, key);
     }
-    private AVL_Node InsertNode(AVL_Node node, int value)
+    public void Insert(int value, string key = "")
+    {
+        Root = InsertNode(Root, value, key);
+    }
+    private AVL_Node InsertNode(AVL_Node node, int value, string key="") // originally just value (12/8/26, 5:40)
     {
         if (node == null)
         {
-            return new AVL_Node(value);
+            return new AVL_Node(value, key);
         }
 
         if (value < node.Value)
         {
-            node.LeftChild = InsertNode(node.LeftChild, value);
+            node.LeftChild = InsertNode(node.LeftChild, value, key);
         }
         else if (value > node.Value)
         {
-            node.RightChild = InsertNode(node.RightChild, value);
+            node.RightChild = InsertNode(node.RightChild, value, key);
         }
 
         node.Height = 1 + Math.Max(getHeight(node.LeftChild), getHeight(node.RightChild));
