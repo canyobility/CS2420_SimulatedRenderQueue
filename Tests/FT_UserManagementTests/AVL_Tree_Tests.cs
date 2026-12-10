@@ -1,11 +1,10 @@
 public class AVL_Tree_Tests
 {
-    private AVL_Tree defaultAVL_Tree;
+    public AVL_Tree<int> defaultAVL_Tree;
     public AVL_Tree_Tests()
     {
-        defaultAVL_Tree = new AVL_Tree(50);
+        defaultAVL_Tree = new AVL_Tree<int>(50);
     }
-
     [Fact]
     public void PrintWorks()
     {

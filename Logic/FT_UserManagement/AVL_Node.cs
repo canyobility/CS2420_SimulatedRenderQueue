@@ -1,21 +1,17 @@
-public class AVL_Node
+public class AVL_Node<T> where T : IComparable<T>
 {
-    public int Value { get; private set; }
-    public AVL_Node LeftChild { get; set; }
-    public AVL_Node RightChild { get; set; }
+    public T? Value { get; private set; }
+    public AVL_Node<T> LeftChild { get; set; }
+    public AVL_Node<T> RightChild { get; set; }
     public int Height { get; set; }
 
-    //test, 12/8/26, 5:29 PM
-    public string Key { get; set; }
-
-    public AVL_Node(int value = 0, string key = "")
+    public AVL_Node(T value)
     {
-        Value = value;
         Height = 1;
-        Key = key;
+        Value = value;
     }
 
-    public void UpdateValue(int newValue)
+    public void UpdateValue(T newValue)
     {
         Value = newValue;
     }
