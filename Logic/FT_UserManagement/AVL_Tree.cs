@@ -89,32 +89,22 @@ public class AVL_Tree<T> where T : IComparable<T>
     }
     public bool FindNodeT(T value)
     {
-        AVL_Node<T> aVL_Node = FindAVLNode(Root, value);
-        if (aVL_Node != null)
-        {
-            return true;
-            if (aVL_Node.Value.CompareTo(value) == 0)
-            {
-                return true;
-            }
-        }
-        return false;
+        return FindAVLNode(Root, value) != null;
     }
     private AVL_Node<T> FindAVLNode(AVL_Node<T> root, T value)
     {
         if(root == null)
         {
-            return new AVL_Node<T>(value);
+            return null;
         }
         
-        if (value.CompareTo(root.Value) == 0)
-            return root;
-        if (value.CompareTo(root.Value) < 0)
-            root.LeftChild = FindAVLNode(root.LeftChild, value);
-        else if (value.CompareTo(root.Value) > 0)
-            root.RightChild = FindAVLNode(root.RightChild, value);
+        int comparison = value.CompareTo(root.Value);
 
-        return root;
+        if (comparison == 0)
+            return root;
+        if (comparison < 0)
+            return FindAVLNode(root.LeftChild, value);
+        return FindAVLNode(root.RightChild, value);
     }
     public void Remove(T value)
     {
