@@ -1,5 +1,6 @@
 public class UserManager_Table
 {
+    /*
     private class HashNode
     {
         public string Key;
@@ -11,11 +12,13 @@ public class UserManager_Table
             Value = value;
         }
     }
-    private readonly HashNode[] dataMap;
+    */
+    //private readonly HashNode[] dataMap;
+    private readonly AccountData[] dataMap;
 
     public UserManager_Table(int size = 7)
     {
-        dataMap = new HashNode[size];
+        dataMap = new AccountData[size];
     }
 
     private int Hash(string key)
@@ -28,69 +31,70 @@ public class UserManager_Table
         }
         return hash;
     }
-    public void Set(string key, int value)
+    /*
+    public void Set(string username, AccountType type)
     {
-        int index = Hash(key);
-        HashNode temp = dataMap[index];
+        int index = Hash(username);
+        AccountData temp = dataMap[index];
         if (temp == null)
         {
-            dataMap[index] = new HashNode(key, value);
+            dataMap[index].InsertAccount(username);
             return;
         }
         while (true)
         {
-            if (temp.Key.Equals(key))
+            if (temp.Bucket.UserName.Equals(username))
             {
-                temp.Value = value;
+                temp.AccountType = type;
                 return;
             }
             if (temp.Next == null)
                 break;
             temp = temp.Next;
         }
-        temp.Next = new HashNode(key, value);
+        temp.Next = new AccountData(username);
     }
     
-    private bool FindNode(string key, out HashNode hashNode)
+    private bool FindNode(string key, out AccountData accountData)
     {
-        HashNode temp = dataMap[Hash(key)];
+        AccountData temp = dataMap[Hash(key)];
         while (temp != null)
         {
             if (temp.Key.Equals(key))
             {
-                hashNode = temp;
+                accountData = temp;
                 return true;
             }
             temp = temp.Next;
         }
-        hashNode = new HashNode("", 0);
+        accountData = new AccountData("", 0);
         return false;
     }
-    public int Get(string key)
+    public AccountType Get(string key)
     {
-        bool isFound = FindNode(key, out HashNode hashNode);
+        bool isFound = FindNode(key, out AccountData accountData);
         if(isFound)
         {
-            return hashNode.Value;
+            return accountData.AccountType;
         }
-        return 0;
+        return AccountType.StudioWorker;
     }
     public bool ContainsKey(string key)
     {
-        if(FindNode(key, out HashNode hashNode))
+        if(FindNode(key, out AccountData accountData))
         {
             return true;
         }
         return false;
     }
-    public bool Remove(string key)
+    public bool Remove(string username)
     {
-        int index = Hash(key);
-        HashNode previous = null;
-        HashNode temp = dataMap[index];
+        int index = Hash(username);
+        AccountData previous = null;
+        AccountData temp = dataMap[index];
         while (temp != null)
         {
-            if (temp.Key.Equals(key))
+            if (temp.AccountType.Equals(username))
             {
                 if (previous == null)
                     dataMap[index] = temp.Next;
@@ -108,7 +112,7 @@ public class UserManager_Table
         var allKeys = new List<string>();
         for (int i = 0; i < dataMap.Length; i++)
         {
-            HashNode temp = dataMap[i];
+            AccountData temp = dataMap[i];
             while (temp != null)
             {
                 allKeys.Add(temp.Key);
@@ -123,7 +127,7 @@ public class UserManager_Table
         for (int i = 0; i < dataMap.Length; i++)
         {
             table += Convert.ToString(i + ": ");
-            HashNode temp = dataMap[i];
+            AccountData temp = dataMap[i];
             if (temp == null)
                 table += "| null |";
             while (temp != null)
@@ -140,4 +144,5 @@ public class UserManager_Table
     {
         return dataMap.Length;
     }
+    */
 }

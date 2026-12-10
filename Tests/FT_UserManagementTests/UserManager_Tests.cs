@@ -1,8 +1,8 @@
-namespace DataProcesses.Tests;
-
 public class UserManager_TableTests
 {
+    /*
     public UserManager_Table basicHashTable;
+    
     public UserManager_TableTests()
     {
         basicHashTable = new UserManager_Table(5);
@@ -57,4 +57,5 @@ public class UserManager_TableTests
         Assert.True(basicHashTable.ContainsKey("test1"));
         Assert.False(basicHashTable.ContainsKey("test00"));
     }
+    */
 }

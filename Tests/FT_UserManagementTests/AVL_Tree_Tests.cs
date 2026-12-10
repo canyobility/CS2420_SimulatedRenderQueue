@@ -88,4 +88,13 @@ public class AVL_Tree_Tests
 
         Assert.Equal("50, 45, 30, 60, 55, 65", defaultAVL_Tree.PrintPreOrder(defaultAVL_Tree.Root));
     }
+
+    [Fact]
+    public void FindAVLNodeWorks()
+    {
+        defaultAVL_Tree.Insert(45);
+        
+        Assert.True(defaultAVL_Tree.FindNodeT(45));
+        Assert.False(defaultAVL_Tree.FindNodeT(44));
+    }
 }

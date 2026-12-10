@@ -1,4 +1,6 @@
+using System.Linq.Expressions;
 using System.Xml;
+using Logic.FT_RenderQueue.Classes;
 using Microsoft.VisualBasic;
 
 public class AVL_Tree<T> where T : IComparable<T>
@@ -21,7 +23,8 @@ public class AVL_Tree<T> where T : IComparable<T>
 
         return getHeight(node.LeftChild) - getHeight(node.RightChild);
     }
-    private AVL_Node<T> rightRotate(AVL_Node<T> y) {
+    private AVL_Node<T> rightRotate(AVL_Node<T> y)
+    {
         AVL_Node<T> x = y.LeftChild;
         AVL_Node<T> temp = x.RightChild;
 
@@ -34,7 +37,8 @@ public class AVL_Tree<T> where T : IComparable<T>
         return x;
     }
 
-    private AVL_Node<T> leftRotate(AVL_Node<T> x) {
+    private AVL_Node<T> leftRotate(AVL_Node<T> x)
+    {
         AVL_Node<T> y = x.RightChild;
         AVL_Node<T> temp = y.LeftChild;
 
@@ -83,13 +87,42 @@ public class AVL_Tree<T> where T : IComparable<T>
 
         return current;
     }
+    public bool FindNodeT(T value)
+    {
+        AVL_Node<T> aVL_Node = FindAVLNode(Root, value);
+        if (aVL_Node != null)
+        {
+            return true;
+            if (aVL_Node.Value.CompareTo(value) == 0)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    private AVL_Node<T> FindAVLNode(AVL_Node<T> root, T value)
+    {
+        if(root == null)
+        {
+            return new AVL_Node<T>(value);
+        }
+        
+        if (value.CompareTo(root.Value) == 0)
+            return root;
+        if (value.CompareTo(root.Value) < 0)
+            root.LeftChild = FindAVLNode(root.LeftChild, value);
+        else if (value.CompareTo(root.Value) > 0)
+            root.RightChild = FindAVLNode(root.RightChild, value);
+
+        return root;
+    }
     public void Remove(T value)
     {
         Root = RemoveNode(Root, value);
     }
     private AVL_Node<T> RemoveNode(AVL_Node<T> node, T value)
     {
-        if(node == null)
+        if (node == null)
         {
             return new AVL_Node<T>(value);
         }
@@ -167,13 +200,13 @@ public class AVL_Tree<T> where T : IComparable<T>
         if (balance < -1 && node.RightChild is not null && value.CompareTo(node.RightChild.Value) > 0)
             return leftRotate(node);
 
-        if (balance > 1 && node.LeftChild is not null && value.CompareTo(node.LeftChild.Value) > 0) 
+        if (balance > 1 && node.LeftChild is not null && value.CompareTo(node.LeftChild.Value) > 0)
         {
             node.LeftChild = leftRotate(node.LeftChild);
             return rightRotate(node);
         }
 
-        if (balance < -1 && node.RightChild is not null && value.CompareTo(node.RightChild.Value) < 0) 
+        if (balance < -1 && node.RightChild is not null && value.CompareTo(node.RightChild.Value) < 0)
         {
             node.RightChild = rightRotate(node.RightChild);
             return leftRotate(node);
