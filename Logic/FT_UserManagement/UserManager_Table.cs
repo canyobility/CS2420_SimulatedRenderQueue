@@ -14,6 +14,8 @@ public class UserManager_Table
     }
     */
     //private readonly HashNode[] dataMap;
+
+    /*
     private readonly AccountData[] dataMap;
 
     public UserManager_Table(int size = 7)
@@ -31,19 +33,19 @@ public class UserManager_Table
         }
         return hash;
     }
-    /*
     public void Set(string username, AccountType type)
     {
         int index = Hash(username);
         AccountData temp = dataMap[index];
-        if (temp == null)
+        temp.Bucket.FindNodeT(new AccountDataNode(username, type), out AVL_Node<AccountDataNode> newNode);
+        if (newNode == null)
         {
             dataMap[index].InsertAccount(username);
             return;
         }
         while (true)
         {
-            if (temp.Bucket.UserName.Equals(username))
+            if (newNode.UserName.Equals(username))
             {
                 temp.AccountType = type;
                 return;

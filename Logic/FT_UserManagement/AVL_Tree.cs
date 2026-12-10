@@ -87,11 +87,12 @@ public class AVL_Tree<T> where T : IComparable<T>
 
         return current;
     }
-    public bool FindNodeT(T value)
+    public bool FindNodeT(T value, out AVL_Node<T> aVL_Node)
     {
-        return FindAVLNode(Root, value) != null;
+        aVL_Node = FindAVLNode(Root, value);
+        return aVL_Node != null;
     }
-    private AVL_Node<T> FindAVLNode(AVL_Node<T> root, T value)
+    public AVL_Node<T> FindAVLNode(AVL_Node<T> root, T value)
     {
         if(root == null)
         {
