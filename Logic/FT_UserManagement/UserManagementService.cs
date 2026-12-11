@@ -34,7 +34,7 @@ namespace Logic.FT_UserManagement
             if (passwordHash != hashTable[username]._passwordHash)
                 throw new InvalidOperationException();
 
-            currentSession = new UserAccount(username);
+            currentSession = hashTable[username];
         }
 
 

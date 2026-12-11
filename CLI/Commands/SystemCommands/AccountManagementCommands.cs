@@ -55,7 +55,7 @@ namespace CLI.Commands.SystemCommands
                 return;
             }
 
-            Console.WriteLine($"{UserManagementService.currentSession.UserName}, Administrator: {UserManagementService.currentSession.AccountType is AccountType.StudioAdministrator}");
+            Console.WriteLine($"{UserManagementService.currentSession.UserName}, Administrator: {UserManagementService.currentSession.AccountType}");
         }
 
 
@@ -100,6 +100,7 @@ namespace CLI.Commands.SystemCommands
                 UserManagementService.hashTable.RegisterUser(username, AccountType.StudioAdministrator, out _);
                 return;
             }
+
             UserManagementService.hashTable.RegisterUser(username, AccountType.StudioWorker, out _);
 
             Console.WriteLine("Made account. Password Unset.");

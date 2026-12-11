@@ -18,7 +18,7 @@ public class FixedArray<T>
         }
     }
 
-    public FixedArray(int capacity = 5)
+    public FixedArray(int capacity = 50)
     {
         _backingArray = new T?[capacity];
     }
