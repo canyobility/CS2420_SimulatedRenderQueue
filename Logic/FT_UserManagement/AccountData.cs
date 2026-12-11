@@ -1,4 +1,5 @@
 
+using Logic.FT_UserManagement;
 using Microsoft.VisualBasic;
 
 public class HashBucket
@@ -10,6 +11,8 @@ public class UserAccount : IComparable<UserAccount>
 {
     public string UserName { get; set; }
     public AccountType AccountType { get; set; }
+    public bool Activated => (_passwordHash is not null);
+    internal int? _passwordHash;
     public UserAccount(string username, AccountType accountType = AccountType.StudioAdministrator)
     {
         UserName = username;
@@ -20,5 +23,11 @@ public class UserAccount : IComparable<UserAccount>
         if (other == null) return 1;
 
         return UserName.CompareTo(other.UserName);
+    }
+
+
+    public void AssignPassword(string password)
+    {
+        this._passwordHash = UserManagementService.Instance.hashTable.Hash(password);
     }
 }

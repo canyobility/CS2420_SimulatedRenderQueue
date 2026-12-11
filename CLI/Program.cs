@@ -102,6 +102,8 @@ public class Program
         Console.WriteLine("INIT Simulated Render Queue.");
         Console.WriteLine(CLIHelpers.dividor);
 
+        AccountManagementCommands.InitADM();
+
         bool running = true;
         
         CommandRegistry.commands.Add(

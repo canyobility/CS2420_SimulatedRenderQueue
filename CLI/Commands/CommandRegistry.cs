@@ -71,7 +71,7 @@ namespace CLI.Commands
 
             {
                 "lastf view",
-                new Command("Frame Vuew", "Open the last rendered frame in the default file viewer.", RenderQueueCommands.OpenRecent)
+                new Command("Frame View.", "Open the last rendered frame in the default file viewer.", RenderQueueCommands.OpenRecent)
             },
 
 
@@ -84,7 +84,41 @@ namespace CLI.Commands
             {
                 "wkr r",
                 new Command("Register Worker", "Regiesters a new render worker, to work on remaining frames.", RenderQueueCommands.RegisterWorker)
+            },
+
+            {
+                "whoami",
+                new Command("Who am I. ", "Returns info for the current user session.", AccountManagementCommands.Whoami)
+            },
+
+
+            {
+                "login",
+                new Command("Login", "Log into a new account.", AccountManagementCommands.Login)
+            },
+
+            {
+                "logout",
+                new Command("Logout. ", "Logs out of your current session.", AccountManagementCommands.Logout)
+            },
+
+
+            {
+                "mkacc",
+                new Command("Make Account. ", "Creates a new account.", AccountManagementCommands.ADMMakeAccount)
+            },
+
+            {
+                "adm setpass",
+                new Command("Admin SetPassword. ", "Resets a user password.", AccountManagementCommands.ADMResetPass)
+            },
+
+            {
+                "adm assignProj",
+                new Command("Admin Assign Project. ", "Assigns a user account to work on a new project.", AccountManagementCommands.ADMAssignProj)
             }
+
+
 
         };
 

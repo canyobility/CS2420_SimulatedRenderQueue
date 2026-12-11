@@ -5,11 +5,10 @@ public class Hash_Table_Tests
     [Fact]
     public void hashTableBackingArrayDoesResize()
     {
-        New_Hash_Table test = new New_Hash_Table();
+        UserHash test = new UserHash();
         test.RegisterAccount("John Doe");
 
         test["John Doe"].ShouldNotBeNull();
-
     }
 
 }

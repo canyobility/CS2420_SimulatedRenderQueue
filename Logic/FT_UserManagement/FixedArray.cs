@@ -8,10 +8,11 @@ public class FixedArray<T>
         get => _backingArray[index];
         set
         {
-            if (Length <= index) 
+            while (Length <= index)
             {
                 Resize();
             }
+
 
             _backingArray[index] = value;
         }
