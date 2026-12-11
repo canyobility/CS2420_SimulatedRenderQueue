@@ -94,7 +94,7 @@ public class AVL_Tree_Tests
     {
         defaultAVL_Tree.Insert(45);
         
-        Assert.True(defaultAVL_Tree.FindNodeT(45, out AVL_Node<int> avlNode));
-        Assert.False(defaultAVL_Tree.FindNodeT(44, out AVL_Node<int> avlNode2));
+        Assert.True(defaultAVL_Tree.FindNodeT(45, out int x ));
+        Assert.False(defaultAVL_Tree.FindNodeT(44, out int y));
     }
 }

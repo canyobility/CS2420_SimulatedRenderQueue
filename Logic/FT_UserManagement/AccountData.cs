@@ -1,23 +1,21 @@
 
-public class AccountData
+using Microsoft.VisualBasic;
+
+public class HashBucket
 {
-    public AVL_Tree<AccountDataNode> Bucket { get; set; }
-    public void InsertAccount(string username, AccountType accountType = AccountType.StudioAdministrator)
-    {
-        Bucket.Insert(new AccountDataNode(username, accountType));
-    }
+    public AVL_Tree<UserAccount> Value { get; set; }
 }
 
-public class AccountDataNode : IComparable<AccountDataNode>
+public class UserAccount : IComparable<UserAccount>
 {
     public string UserName { get; set; }
     public AccountType AccountType { get; set; }
-    public AccountDataNode(string username, AccountType accountType = AccountType.StudioAdministrator)
+    public UserAccount(string username, AccountType accountType = AccountType.StudioAdministrator)
     {
         UserName = username;
         AccountType = accountType;
     }
-    public int CompareTo(AccountDataNode other)
+    public int CompareTo(UserAccount other)
     {
         if (other == null) return 1;
 
