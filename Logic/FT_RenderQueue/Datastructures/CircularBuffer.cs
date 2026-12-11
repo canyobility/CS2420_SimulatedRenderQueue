@@ -233,7 +233,7 @@ public class CircularBuffer<T> : IEnumerable<BufferListing<T>>
         arrayRepresentation = $"[{arrayRepresentation}]";
 
         stringOut += $"CircularBuffer<{typeof(T)}>" + " {\n";
-        stringOut += $"  Oldest -> {arrayRepresentation} <- Newest" + ",\n";
+        stringOut += $"  Newest -> {arrayRepresentation} <- Oldest" + ",\n";
         stringOut += $"  Capacity: {Capacity} | Count: {Count} | IsFull: {Capacity == Count}" + ",\n";
 
         stringOut += "}";
