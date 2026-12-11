@@ -113,11 +113,6 @@ namespace CLI.Commands
                 new Command("Admin SetPassword. ", "Resets a user password.", AccountManagementCommands.ADMResetPass)
             },
 
-            {
-                "adm assignProj",
-                new Command("Admin Assign Project. ", "Assigns a user account to work on a new project.", AccountManagementCommands.ADMAssignProj)
-            }
-
 
 
         };
