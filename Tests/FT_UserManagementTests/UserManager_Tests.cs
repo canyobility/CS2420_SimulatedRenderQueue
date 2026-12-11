@@ -1,11 +1,10 @@
 public class UserManager_TableTests
 {
-    /*
-    public UserManager_Table basicHashTable;
+    public Hash_Table basicHashTable;
     
     public UserManager_TableTests()
     {
-        basicHashTable = new UserManager_Table(5);
+        basicHashTable = new Hash_Table(5);
 
         basicHashTable.Set("test1", 5);
         basicHashTable.Set("test2", 50);
@@ -57,5 +56,4 @@ public class UserManager_TableTests
         Assert.True(basicHashTable.ContainsKey("test1"));
         Assert.False(basicHashTable.ContainsKey("test00"));
     }
-    */
 }

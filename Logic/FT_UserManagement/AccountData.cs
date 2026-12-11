@@ -1,7 +1,6 @@
 
 public class AccountData
 {
-    public AccountData Next { get; set; } // Maybe not needed? 12/9/26, 10:53 PM
     public AVL_Tree<AccountDataNode> Bucket { get; set; }
     public void InsertAccount(string username, AccountType accountType = AccountType.StudioAdministrator)
     {

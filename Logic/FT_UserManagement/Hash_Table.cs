@@ -1,6 +1,5 @@
-public class UserManager_Table
+public class Hash_Table
 {
-    /*
     private class HashNode
     {
         public string Key;
@@ -10,17 +9,20 @@ public class UserManager_Table
         {
             Key = key;
             Value = value;
+            /*
+            // this breaks things
+            if (Next == null)
+            {
+                Next = new HashNode("", 0);
+            }
+            */
         }
     }
-    */
-    //private readonly HashNode[] dataMap;
+    private readonly HashNode[] dataMap;
 
-    /*
-    private readonly AccountData[] dataMap;
-
-    public UserManager_Table(int size = 7)
+    public Hash_Table(int size = 7)
     {
-        dataMap = new AccountData[size];
+        dataMap = new HashNode[size];
     }
 
     private int Hash(string key)
@@ -33,70 +35,69 @@ public class UserManager_Table
         }
         return hash;
     }
-    public void Set(string username, AccountType type)
+    public void Set(string key, int value)
     {
-        int index = Hash(username);
-        AccountData temp = dataMap[index];
-        temp.Bucket.FindNodeT(new AccountDataNode(username, type), out AVL_Node<AccountDataNode> newNode);
-        if (newNode == null)
+        int index = Hash(key);
+        HashNode temp = dataMap[index];
+        if (temp == null)
         {
-            dataMap[index].InsertAccount(username);
+            dataMap[index] = new HashNode(key, value);
             return;
         }
         while (true)
         {
-            if (newNode.UserName.Equals(username))
+            if (temp.Key.Equals(key))
             {
-                temp.AccountType = type;
+                temp.Value = value;
                 return;
             }
             if (temp.Next == null)
                 break;
             temp = temp.Next;
         }
-        temp.Next = new AccountData(username);
+        temp.Next = new HashNode(key, value);
     }
     
-    private bool FindNode(string key, out AccountData accountData)
+    private bool FindNode(string key, out HashNode hashNode)
     {
-        AccountData temp = dataMap[Hash(key)];
+        HashNode temp = dataMap[Hash(key)];
         while (temp != null)
         {
             if (temp.Key.Equals(key))
             {
-                accountData = temp;
+                hashNode = temp;
                 return true;
             }
             temp = temp.Next;
         }
-        accountData = new AccountData("", 0);
+        hashNode = new HashNode("", 0);
         return false;
     }
-    public AccountType Get(string key)
+    public int Get(string key)
     {
-        bool isFound = FindNode(key, out AccountData accountData);
+        bool isFound = FindNode(key, out HashNode hashNode);
         if(isFound)
         {
-            return accountData.AccountType;
+            return hashNode.Value;
         }
-        return AccountType.StudioWorker;
+        return 0;
     }
     public bool ContainsKey(string key)
     {
-        if(FindNode(key, out AccountData accountData))
+        if(FindNode(key, out HashNode hashNode))
         {
             return true;
         }
         return false;
     }
-    public bool Remove(string username)
+    public bool Remove(string key)
     {
-        int index = Hash(username);
-        AccountData previous = null;
-        AccountData temp = dataMap[index];
+        int index = Hash(key);
+        HashNode previous = null;
+        HashNode temp = dataMap[index];
         while (temp != null)
         {
-            if (temp.AccountType.Equals(username))
+            if (temp.Key.Equals(key))
             {
                 if (previous == null)
                     dataMap[index] = temp.Next;
@@ -114,7 +115,7 @@ public class UserManager_Table
         var allKeys = new List<string>();
         for (int i = 0; i < dataMap.Length; i++)
         {
-            AccountData temp = dataMap[i];
+            HashNode temp = dataMap[i];
             while (temp != null)
             {
                 allKeys.Add(temp.Key);
@@ -129,7 +130,7 @@ public class UserManager_Table
         for (int i = 0; i < dataMap.Length; i++)
         {
             table += Convert.ToString(i + ": ");
-            AccountData temp = dataMap[i];
+            HashNode temp = dataMap[i];
             if (temp == null)
                 table += "| null |";
             while (temp != null)
@@ -146,5 +147,4 @@ public class UserManager_Table
     {
         return dataMap.Length;
     }
-    */
 }
