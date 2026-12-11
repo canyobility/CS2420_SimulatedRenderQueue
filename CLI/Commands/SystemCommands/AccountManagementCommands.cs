@@ -84,9 +84,26 @@ namespace CLI.Commands.SystemCommands
 
 
 
-        public static void ADMMakeAccount() => throw new NotImplementedException();
-        public static void ADMAssignProj() => throw new NotImplementedException();
+        public static void ADMMakeAccount()
+        {
+            if (UserManagementService.currentSession.AccountType != AccountType.StudioAdministrator)
+            {
+                CLIHelpers.Warn("Current session lacking permissions to execute this command. ");
+            }
+            string username = CLIHelpers.RequestInformation("Please enter your username: ");
+            string password = CLIHelpers.RequestInformation("Please enter a password");
 
+            bool isAdmin = CLIHelpers.RequestBool("Is admin account? ");
+
+            if (isAdmin)
+            {
+                UserManagementService.hashTable.RegisterUser(username, AccountType.StudioAdministrator, out _);
+                return;
+            }
+            UserManagementService.hashTable.RegisterUser(username, AccountType.StudioWorker, out _);
+
+            Console.WriteLine("Made account. Password Unset.");
+        }
 
         public static void InitADM()
         {

@@ -1,6 +1,7 @@
 ﻿using Logic.FT_RenderQueue.Classes;
 using Logic.FT_RenderQueue.Enums;
 using Logic.FT_RenderQueue.Services;
+using Logic.FT_UserManagement;
 using Source.Assignments.HeapsAndPriorityQueues;
 using System;
 using System.Collections.Generic;
@@ -33,6 +34,10 @@ namespace CLI.Commands.SystemCommands
         {
             ProjectManagementService ProjectManagementService = ProjectManagementService.Instance;
              
+            if (UserManagementService.Instance.currentSession.AccountType != AccountType.StudioAdministrator)
+            {
+                CLIHelpers.Warn("Current session lacking permission. ");
+            }
 
             string name = string.Empty;
 
