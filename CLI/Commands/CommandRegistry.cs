@@ -22,7 +22,7 @@ namespace CLI.Commands
             },
 
             {
-                "mkproj",
+                "adm mkproj",
                 new Command("Make Project", "Register a new project.", RenderQueueCommands.MakeProject)
             },
 
@@ -104,7 +104,7 @@ namespace CLI.Commands
 
 
             {
-                "mkacc",
+                "adm mkacc",
                 new Command("Make Account. ", "Creates a new account.", AccountManagementCommands.ADMMakeAccount)
             },
 
